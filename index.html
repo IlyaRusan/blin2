@@ -1,0 +1,3160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Блинник — Блины, сырники, закуски и напитки в Невском районе СПб</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --yellow: #FFD200;
+      --yellow-hover: #F5C700;
+      --yellow-soft: #FFFBEB;
+      --black: #18181B;
+      --white: #FFFFFF;
+      --bg-light: #F7F7F8;
+      --gray: #6B7280;
+      --border-color: #E5E7EB;
+      --border-strong: #D1D5DB;
+      --green: #16A34A;
+      --dc-green: #16A34A;
+      --dc-green-hover: #15803D;
+      --red: #DC2626;
+      --tg-blue: #24A1DE;
+      --tg-blue-hover: #1D8CC2;
+      --vk-blue: #0077FF;
+      --vk-blue-hover: #0062D1;
+      --max-purple: #6C3CE9;
+      --max-purple-hover: #5828D4;
+      --border: 1px solid var(--border-color);
+      --shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
+      --shadow-sm: 0 2px 6px rgba(17, 24, 39, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--white);
+      color: var(--black);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      max-width: 100%;
+    }
+
+    img, svg, iframe, video {
+      max-width: 100%;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-transform: none;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Верхняя инфо-строка (спокойная, без бегущей анимации) */
+    .marquee-bar {
+      background: var(--black);
+      color: #F3F4F6;
+      padding: 8px 16px;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      text-align: center;
+    }
+
+    .marquee-track {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      animation: none;
+    }
+
+    .marquee-track span:nth-child(n+6) {
+      display: none;
+    }
+
+    .marquee-track span:nth-child(1),
+    .marquee-track span:nth-child(3),
+    .marquee-track span:nth-child(5) {
+      display: none;
+    }
+
+    /* Верхняя панель с адресами */
+    .top-locations-bar {
+      background: var(--bg-light);
+      color: var(--black);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 0;
+    }
+
+    .locations-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .locations-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray);
+    }
+
+    .locations-pills {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .location-online-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 5px 12px;
+      color: var(--black);
+      font-size: 12.5px;
+      font-weight: 500;
+      text-decoration: none;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .location-online-pill:hover {
+      border-color: var(--border-strong);
+      background: var(--yellow-soft);
+    }
+
+    .online-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+    }
+
+    .location-hours-badge {
+      background: var(--bg-light);
+      color: var(--gray);
+      border: 1px solid var(--border-color);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* Чистая белая шапка */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 12px 0;
+      min-height: 70px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--black);
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap {
+      width: 44px;
+      height: 44px;
+      aspect-ratio: 1 / 1;
+      background: var(--yellow);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 12px;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--black);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--gray);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #374151;
+      font-weight: 500;
+      font-size: 13.5px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      background: var(--bg-light);
+      color: var(--black);
+    }
+
+    .nav-links a.nav-order-pill {
+      background: var(--yellow);
+      color: var(--black);
+      padding: 8px 16px;
+      margin-left: 8px;
+      font-weight: 600;
+    }
+
+    .nav-links a.nav-order-pill:hover {
+      background: var(--yellow-hover);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Бургер-меню */
+    .burger-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--white);
+      color: var(--black);
+      cursor: pointer;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4.5px;
+      padding: 0;
+      transition: background 0.15s;
+    }
+
+    .burger-btn:hover {
+      background: var(--bg-light);
+    }
+
+    .burger-btn span {
+      display: block;
+      width: 19px;
+      height: 2px;
+      background: var(--black);
+      border-radius: 2px;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .burger-btn.open span:nth-child(1) {
+      transform: translateY(6.5px) rotate(45deg);
+    }
+
+    .burger-btn.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .burger-btn.open span:nth-child(3) {
+      transform: translateY(-6.5px) rotate(-45deg);
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: var(--white);
+      border-top: 1px solid var(--border-color);
+      padding: 14px 20px 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mobile-drawer-links a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--black);
+      background: var(--bg-light);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .mobile-drawer-delivery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .ymaps-pin-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    /* Кнопки — аккуратные, классические */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-black {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .btn-black:hover {
+      background: #27272A;
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color: var(--black);
+    }
+
+    .btn-yellow:hover {
+      background: var(--yellow-hover);
+    }
+
+    .btn-green {
+      background: var(--dc-green);
+      color: var(--white);
+    }
+
+    .btn-green:hover {
+      background: var(--dc-green-hover);
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--black);
+      border-color: var(--border-strong);
+    }
+
+    .btn-white:hover {
+      background: var(--bg-light);
+    }
+
+    .btn-tg {
+      background: var(--tg-blue);
+      color: var(--white);
+    }
+
+    .btn-tg:hover {
+      background: var(--tg-blue-hover);
+    }
+
+    .btn-vk {
+      background: var(--vk-blue);
+      color: var(--white);
+    }
+
+    .btn-vk:hover {
+      background: var(--vk-blue-hover);
+    }
+
+    .btn-max {
+      background: var(--max-purple);
+      color: var(--white);
+    }
+
+    .btn-max:hover {
+      background: var(--max-purple-hover);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    /* Hero — спокойный, лёгкий, минималистичный */
+    .hero {
+      background: linear-gradient(180deg, var(--bg-light) 0%, var(--white) 100%);
+      border-bottom: 1px solid var(--border-color);
+      padding: 52px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      align-items: center;
+      gap: 44px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--yellow-soft) !important;
+      color: #78350F !important;
+      border: 1px solid #FDE68A;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4.4vw, 52px);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 16px;
+      color: var(--black);
+    }
+
+    .hero h1 span {
+      background: var(--yellow);
+      color: var(--black);
+      padding: 0 10px;
+      border-radius: 10px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      font-weight: 400;
+      max-width: 580px;
+      margin-bottom: 24px;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 580px;
+    }
+
+    .stat-box {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--black);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--gray);
+      margin-top: 4px;
+    }
+
+    .hero-mascot-card {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      position: relative;
+    }
+
+    .mascot-sticker {
+      display: inline-block;
+      position: static;
+      background: var(--yellow-soft);
+      color: #78350F;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid #FDE68A;
+      margin-bottom: 14px;
+      transform: none;
+    }
+
+    .mascot-img-box {
+      width: 190px;
+      height: 190px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto 16px;
+      background: var(--bg-light);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    .mascot-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .hero-mascot-card h3 {
+      font-size: 20px !important;
+      font-weight: 700;
+    }
+
+    /* Секции */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      margin-bottom: 28px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--bg-light) !important;
+      color: var(--gray) !important;
+      border: 1px solid var(--border-color);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(26px, 3.4vw, 36px);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    /* Фильтры и поиск */
+    .menu-controls {
+      background: var(--bg-light);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .filter-btn {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: #374151;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--black);
+    }
+
+    .filter-btn.active {
+      background: var(--black);
+      border-color: var(--black);
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      font-weight: 400;
+      background: var(--white);
+      color: var(--black);
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--black);
+      box-shadow: 0 0 0 3px rgba(255, 210, 0, 0.35);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      opacity: 0.65;
+    }
+
+    /* Прайс топпингов */
+    .toppings-strip {
+      background: var(--bg-light);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toppings-strip strong {
+      font-family: 'Inter', sans-serif !important;
+      font-size: 13.5px !important;
+      font-weight: 600;
+      text-transform: none !important;
+      color: var(--black);
+    }
+
+    .toppings-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .topping-badge {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #374151;
+      white-space: nowrap;
+    }
+
+    /* Сетка меню — минималистичные карточки */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .menu-card {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+      border-color: var(--border-strong);
+    }
+
+    .card-visual {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--bg-light);
+      border: 1px solid #F0F0F2;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .card-visual img.dish-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .card-visual:hover img.dish-photo {
+      transform: scale(1.03);
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      text-align: center;
+      background: var(--bg-light);
+      color: var(--gray);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* Аккуратный современный ценник-пилюля в углу фото */
+    .price-burst {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      min-width: auto;
+      height: auto;
+      padding: 5px 10px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 10px;
+      display: inline-flex;
+      flex-direction: row;
+      align-items: baseline;
+      gap: 5px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      transform: none;
+      z-index: 2;
+      white-space: nowrap;
+    }
+
+    .price-burst.tbd {
+      padding: 5px 9px;
+      transform: none;
+    }
+
+    .price-burst .price {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--black);
+    }
+
+    .price-burst.tbd .price {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--gray);
+      text-transform: none;
+    }
+
+    .price-burst .weight {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--gray);
+      margin-top: 0;
+    }
+
+    .card-badges {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      right: auto;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 4px;
+      z-index: 2;
+    }
+
+    .badge-pill {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      white-space: nowrap;
+    }
+
+    .badge-orig {
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--black);
+    }
+
+    .badge-spicy {
+      background: #FEF2F2;
+      color: var(--red);
+      border-color: #FECACA;
+    }
+
+    .badge-top {
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--black);
+    }
+
+    .card-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 6px;
+      color: var(--black);
+      overflow-wrap: break-word;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--gray);
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .card-desc strong {
+      font-weight: 600;
+      color: #4B5563;
+    }
+
+    .option-selector {
+      margin-bottom: 10px;
+    }
+
+    .option-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gray);
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .option-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .option-chip {
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 9px;
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      background: var(--bg-light);
+      color: #374151;
+      cursor: pointer;
+    }
+
+    .option-chip.selected {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: var(--black);
+      font-weight: 600;
+    }
+
+    .card-details-wrap {
+      margin-bottom: 8px;
+    }
+
+    .card-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 10px;
+      margin-top: 4px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .btn-details {
+      width: 100%;
+      background: var(--bg-light);
+      color: #374151;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn-details:hover {
+      background: #EFEFF1;
+      border-color: var(--border-strong);
+      color: var(--black);
+    }
+
+    .order-links-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mini-link {
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: center;
+      padding: 9px 8px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      color: var(--black);
+      background: var(--yellow);
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+
+    .mini-link:hover {
+      background: var(--yellow-hover);
+    }
+
+    .mini-link.dc {
+      background: var(--dc-green);
+      color: var(--white);
+    }
+
+    .mini-link.dc:hover {
+      background: var(--dc-green-hover);
+    }
+
+    /* Подборщик */
+    .quiz-section {
+      background: var(--bg-light);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .quiz-box {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .mood-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .mood-btn {
+      background: var(--bg-light);
+      color: var(--black);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .mood-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--white);
+    }
+
+    .mood-btn.active {
+      background: var(--yellow-soft);
+      border-color: var(--yellow);
+      color: var(--black);
+      font-weight: 600;
+      box-shadow: 0 0 0 1px var(--yellow);
+    }
+
+    .quiz-result-card {
+      background: var(--bg-light);
+      color: var(--black);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .quiz-result-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .quiz-price-pill {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .quiz-reason-box {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 12px 0 16px;
+      text-align: left;
+    }
+
+    /* Блок доставки */
+    .delivery-banner {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .delivery-badges {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 20px 0 6px;
+    }
+
+    .deliv-pill {
+      background: var(--bg-light);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-weight: 500;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .deliv-icon-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--yellow-soft);
+      border: 1px solid #FDE68A;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .delivery-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Блок соцсетей */
+    .news-sign-strip {
+      background: var(--bg-light);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .news-sign-buttons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Адреса */
+    .locations-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .location-card {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .location-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-light);
+      color: var(--gray);
+      border: 1px solid var(--border-color);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .location-card h3 {
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .location-info-list {
+      list-style: none;
+      margin: 14px 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      color: #374151;
+    }
+
+    /* Подвал */
+    footer {
+      background: var(--bg-light);
+      color: var(--black);
+      padding: 44px 0 28px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1.1fr;
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    footer h4 {
+      font-family: 'Inter', sans-serif !important;
+      font-size: 15px !important;
+      font-weight: 700;
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--gray);
+    }
+
+    /* Модальное окно */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      max-width: 460px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.16);
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: var(--bg-light);
+      color: var(--black);
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      transition: background 0.15s;
+    }
+
+    .modal-close:hover {
+      background: #E5E7EB;
+    }
+
+    .modal-photo-square {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 1 / 1;
+      margin: 6px auto 16px;
+      background: var(--bg-light);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .modal-photo-square img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Система лояльности */
+    .loyalty-section {
+      padding: 40px 0 60px;
+    }
+
+    .loyalty-banner {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .loyalty-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .loyalty-perks-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .loyalty-perk-card {
+      background: var(--bg-light);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .loyalty-perk-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .loyalty-perk-text {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.45;
+    }
+
+    .loyalty-card-widget {
+      background: var(--black);
+      color: var(--white);
+      border-radius: 18px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .loyalty-card-badge {
+      display: inline-block;
+      background: rgba(255, 210, 0, 0.16);
+      color: var(--yellow);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .qr-box {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 12px;
+      width: 196px;
+      height: 196px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .loyalty-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Преимущества и FAQ */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--yellow-soft);
+      border: 1px solid #FDE68A;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .feature-card h3 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+
+    .faq-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .faq-item summary {
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg-light);
+      border: 1px solid var(--border-color);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--gray);
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-item p {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+      font-size: 13.5px;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 1180px) and (min-width: 901px) {
+      .nav-links a {
+        font-size: 12.5px;
+        padding: 7px 10px;
+      }
+    }
+
+    @media (max-width: 1120px) {
+      .menu-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .delivery-badges {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        padding: 0 14px;
+        max-width: 100%;
+      }
+
+      .marquee-bar {
+        padding: 6px 10px;
+        font-size: 11.5px;
+      }
+
+      .top-locations-bar {
+        padding: 8px 0;
+      }
+
+      .locations-bar-inner {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 6px;
+      }
+
+      .locations-label {
+        font-size: 12px;
+      }
+
+      .locations-pills {
+        gap: 8px;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .location-online-pill {
+        padding: 5px 10px;
+        font-size: 11.5px;
+        flex: 1 1 100%;
+        max-width: 100%;
+        justify-content: space-between;
+      }
+
+      .location-hours-badge {
+        font-size: 10.5px;
+      }
+
+      header .container {
+        padding: 0 14px;
+      }
+
+      .header-inner {
+        padding: 17px 6px;
+        min-height: 74px;
+        justify-content: space-between;
+        gap: 14px;
+        width: 100%;
+      }
+
+      .brand {
+        gap: 10px;
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .header-actions {
+        margin-left: 0;
+        flex-shrink: 0;
+      }
+
+      .brand-logo-wrap {
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+      }
+
+      .brand-title {
+        font-size: 24px;
+      }
+
+      .brand-sub {
+        font-size: 9.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+
+      .burger-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .burger-btn {
+        display: inline-flex;
+      }
+
+      section {
+        padding: 32px 0;
+      }
+
+      .hero {
+        padding: 20px 0 32px;
+        text-align: center;
+      }
+
+      .hero-grid,
+      .quiz-box,
+      .delivery-banner,
+      .locations-grid,
+      .footer-grid,
+      .loyalty-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+        line-height: 1.15;
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero p {
+        font-size: 14.5px;
+        line-height: 1.55;
+        max-width: 100%;
+        margin: 0 auto 20px;
+      }
+
+      .hero-cta-group {
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+
+      .hero-cta-group .btn {
+        width: 100%;
+        padding: 12px 16px;
+      }
+
+      .hero-stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        max-width: 100%;
+      }
+
+      .stat-box {
+        padding: 10px 8px;
+        text-align: center;
+      }
+
+      .stat-num {
+        font-size: 16px;
+      }
+
+      .stat-label {
+        font-size: 10.5px;
+      }
+
+      .hero-mascot-card {
+        padding: 18px 14px;
+      }
+
+      .mascot-img-box {
+        width: 130px;
+        height: 130px;
+      }
+
+      .section-title {
+        font-size: 22px;
+      }
+
+      .menu-controls {
+        padding: 10px;
+        gap: 8px;
+      }
+
+      .filter-tabs {
+        gap: 6px;
+      }
+
+      .filter-btn {
+        padding: 6px 10px;
+        font-size: 11.5px;
+      }
+
+      .toppings-strip {
+        padding: 12px;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .toppings-list {
+        justify-content: center;
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .menu-card {
+        padding: 10px;
+        border-radius: 14px;
+      }
+
+      .price-burst {
+        top: 6px;
+        right: 6px;
+        padding: 3px 7px;
+        border-radius: 8px;
+      }
+
+      .price-burst .price {
+        font-size: 12.5px;
+      }
+
+      .price-burst .weight {
+        font-size: 9.5px;
+      }
+
+      .card-title {
+        font-size: 14px;
+      }
+
+      .card-desc {
+        font-size: 11.5px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .order-links-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .quiz-box,
+      .delivery-banner,
+      .location-card,
+      .loyalty-banner {
+        padding: 18px 14px;
+        text-align: center;
+      }
+
+      .mood-grid,
+      .loyalty-perks-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .quiz-result-top,
+      .quiz-result-card > div:last-child {
+        justify-content: center !important;
+      }
+
+      .deliv-pill {
+        justify-content: center;
+      }
+
+      .news-sign-strip {
+        flex-direction: column;
+        text-align: center;
+        padding: 16px 14px;
+      }
+
+      .news-sign-buttons {
+        justify-content: center;
+      }
+
+      .location-card .btn-ymaps,
+      .delivery-actions .btn {
+        width: auto;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .faq-list {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid > div {
+        text-align: center;
+      }
+
+      .footer-grid > div:first-child {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .footer-grid > div:nth-child(3) > div,
+      .footer-bottom {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Жёлтая шапка -->
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <div class="brand-logo-wrap">
+          <img src="img/logo.png" alt="Логотип Блинник" onerror="this.style.display='none'; this.parentElement.innerHTML='<b>🥞</b>';" />
+        </div>
+        <div>
+          <div class="brand-title">Блинник</div>
+          <div class="brand-sub">Санкт-Петербург • Невский район</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#menu">Меню</a>
+        <a href="#picker">Подбор вкуса</a>
+        <a href="#delivery">Доставка</a>
+        <a href="#loyalty">Бонусы</a>
+        <a href="#locations">Адреса и часы работы</a>
+        <a href="#delivery" class="nav-order-pill">🛵 Заказать доставку</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="burger-btn" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false" onclick="toggleMobileMenu()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Выпадающее меню по нажатию на три линии -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-links">
+        <a href="#menu" onclick="closeMobileMenu()"><span>🥞 Всё меню</span><span>→</span></a>
+        <a href="#picker" onclick="closeMobileMenu()"><span>🎯 Подобрать блин</span><span>→</span></a>
+        <a href="#delivery" onclick="closeMobileMenu()"><span>🛵 Бесплатная доставка</span><span>→</span></a>
+        <a href="#loyalty" onclick="closeMobileMenu()"><span>🎁 Карта лояльности и бонусы</span><span>→</span></a>
+        <a href="#locations" onclick="closeMobileMenu()"><span>📍 Адреса и часы работы</span><span>→</span></a>
+      </div>
+      <div class="mobile-drawer-delivery">
+        <a href="https://eda.yandex.ru/restaurant/blinnik_kv5js?utm_campaign=android&utm_medium=referral&utm_source=rst_shared_link" target="_blank" rel="noopener" class="btn btn-yellow btn-sm" onclick="closeMobileMenu()">🟡 Яндекс.Еда</a>
+        <a href="https://market-delivery.yandex.ru/restaurant/blinnik_kv5js?utm_campaign=dc_app_android&utm_medium=referral&utm_source=rst_shared_link" target="_blank" rel="noopener" class="btn btn-green btn-sm" onclick="closeMobileMenu()">🟢 Delivery Club</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Главный экран -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge" style="background: var(--yellow); color: var(--black);">🔥 Румяные блины и кухня в Невском районе Санкт-Петербурга</div>
+        <h1>Горячие блины, от которых <span>невозможно</span> оторваться</h1>
+        <p>
+          Печём золотистые блины с 24 начинками, готовим румяные сырники, сочные котлеты по-киевски, хрустящие закуски и наливаем охлаждённые лимонады и морсы. Заходите на Коллонтай и Дыбенко или заказывайте бесплатную доставку по Невскому району.
+        </p>
+        <div class="hero-cta-group">
+          <a href="#menu" class="btn btn-yellow">🥞 Смотреть меню</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-num">24 блина</div>
+            <div class="stat-label">Плюс сырники, закуски и напитки</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">0 ₽</div>
+            <div class="stat-label">Бесплатная доставка по Невскому р-ну</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">2 блинные</div>
+            <div class="stat-label">Коллонтай 10А и Дыбенко 14к1</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-mascot-card">
+        <div class="mascot-sticker">🔥 С ПЫЛУ С ЖАРУ!</div>
+        <div class="mascot-img-box">
+          <img src="img/logo.png" alt="Персонаж Блинник" onerror="this.outerHTML='<div style='padding:14px; border:2px dashed #141414; border-radius:16px; font-size:12.5px; color:#555;'>Положите ваш файл с персонажем в папку <b>img/logo.png</b></div>'" />
+        </div>
+        <h3 style="font-size: 24px;">👨‍🍳 Шеф Блинник рекомендует!</h3>
+        <p style="font-size: 13.5px; color: var(--gray); margin: 6px auto 0; max-width: 330px;">
+          Попробуйте фирменный блин, сырники с топпингом или котлеты по-киевски с холодным лимонадом.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Меню -->
+  <section id="menu">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">🍽️ Полное меню блинной</span>
+          <h2 class="section-title">Блины, сырники, закуски и напитки</h2>
+        </div>
+      </div>
+
+      <div class="menu-controls">
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter-btn active" data-filter="all">🍽️ Всё меню</button>
+          <button class="filter-btn" data-filter="savoury">🥩 Сытные блины</button>
+          <button class="filter-btn" data-filter="veg">🥬 Овощные блины</button>
+          <button class="filter-btn" data-filter="sweet">🍓 Сладкие блины</button>
+          <button class="filter-btn" data-filter="syrniki">🥞 Сырники</button>
+          <button class="filter-btn" data-filter="snacks">🍗 Котлеты и закуски</button>
+          <button class="filter-btn" data-filter="drinks">🥤 Напитки</button>
+        </div>
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="menuSearch" placeholder="Поиск (форель, сырники, лимонад...)" />
+        </div>
+      </div>
+
+      <div class="toppings-strip">
+        <div>
+          <strong style="font-family:'Oswald',sans-serif; font-size:16px; text-transform:uppercase;">
+            🍯 Топпинги за доплату к блинам и сырникам (порция 40 г):
+          </strong>
+        </div>
+        <div class="toppings-list">
+          <span class="topping-badge">🥛 Сметана — +30&nbsp;₽</span>
+          <span class="topping-badge">🍮 Сгущёнка — +30&nbsp;₽</span>
+          <span class="topping-badge">🍒 Вишня — +60&nbsp;₽</span>
+          <span class="topping-badge">🍓 Клубника — +60&nbsp;₽</span>
+          <span class="topping-badge">🍑 Абрикос — +60&nbsp;₽</span>
+          <span class="topping-badge">🫐 Инжир — +60&nbsp;₽</span>
+        </div>
+      </div>
+
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <!-- Подборщик -->
+  <section id="picker" class="quiz-section">
+    <div class="container">
+      <div class="quiz-box">
+        <div>
+          <span class="section-tag">🎯 Помощник выбора</span>
+          <h2 class="section-title">Не знаете, что выбрать?</h2>
+          <p style="color: var(--gray); margin-top: 8px; font-size: 14px;">
+            Выберите ваше настроение прямо сейчас — подскажем отличный вариант из меню.
+          </p>
+          <div class="mood-grid" id="moodGrid">
+            <button class="mood-btn active" data-mood="hungry">🤤 Очень голоден — нужно максимально сытно</button>
+            <button class="mood-btn" data-mood="gourmet">✨ Хочется чего-то необычного и ресторанного</button>
+            <button class="mood-btn" data-mood="spicy">🌶️ Люблю поострее и поярче</button>
+            <button class="mood-btn" data-mood="sweet">🍰 Хочу сладкий десерт к чаю или кофе</button>
+          </div>
+        </div>
+
+        <div class="quiz-result-card" id="quizResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Доставка и соцсети -->
+  <section id="delivery">
+    <div class="container">
+      <div class="delivery-banner">
+        <div>
+          <span class="section-tag">🛵 Доставка по Невскому району</span>
+          <h2 class="section-title">Бесплатная доставка горячих блинов</h2>
+          <p style="margin-top: 10px; font-size: 14.5px; color: #2B2B2B;">
+            Сейчас доставка работает по <strong>Невскому району Санкт-Петербурга</strong> (рядом с нашими блинными на Коллонтай и Дыбенко). Заказывайте через Яндекс.Еду или Delivery Club — привезём заказ горячим и аккуратным.
+          </p>
+          <div class="delivery-badges">
+            <div class="deliv-pill">
+              <span class="deliv-icon-badge" aria-hidden="true">🛵</span>
+              <span>Бесплатная доставка (Невский р-н)</span>
+            </div>
+            <div class="deliv-pill">
+              <span class="deliv-icon-badge" aria-hidden="true">📦</span>
+              <span>Надёжная термоупаковка</span>
+            </div>
+            <div class="deliv-pill">
+              <span class="deliv-icon-badge" aria-hidden="true">🔥</span>
+              <span>Готовим сразу после заказа</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="delivery-actions">
+          <a href="https://eda.yandex.ru/restaurant/blinnik_kv5js?utm_campaign=android&utm_medium=referral&utm_source=rst_shared_link" target="_blank" rel="noopener" class="btn btn-yellow" style="padding: 13px 20px; font-size: 16px;">
+            🟡 Заказать в Яндекс.Еде
+          </a>
+          <a href="https://market-delivery.yandex.ru/restaurant/blinnik_kv5js?utm_campaign=dc_app_android&utm_medium=referral&utm_source=rst_shared_link" target="_blank" rel="noopener" class="btn btn-green" style="padding: 13px 20px; font-size: 16px;">
+            🟢 Заказать в Delivery Club
+          </a>
+          <p style="font-size: 12px; text-align: center; color: var(--gray); font-weight: 600;">
+            Или заходите забрать заказ с собой в наши блинные.
+          </p>
+        </div>
+      </div>
+
+      <!-- Спокойный блок соцсетей без всплывающего окна -->
+      <div class="news-sign-strip">
+        <div>
+          <span class="section-tag" style="margin-bottom: 5px;">📢 Наши соцсети • Новости и новинки</span>
+          <h3 style="font-size: 22px; line-height: 1.15;">Следите за новостями блинной «Блинник»</h3>
+          <p style="font-size: 13px; color: var(--gray); margin-top: 3px;">
+            Здесь выкладываем сезонные новинки, акции и новости блинных в Невском районе.
+          </p>
+        </div>
+        <div class="news-sign-buttons">
+          <a href="https://t.me/blinnik_love" target="_blank" rel="noopener" class="btn btn-tg btn-sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            Telegram
+          </a>
+          <a href="https://max.ru/join/0Fl7q79q72HmagP3XiIOVDYPb-ST7lpOJnuAqcQHTi4" target="_blank" rel="noopener" class="btn btn-max btn-sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.03 2 11c0 2.76 1.4 5.23 3.6 6.88-.18 1.42-.85 2.75-1.45 3.63-.21.31.05.72.42.66 1.85-.31 3.85-1.08 5.15-1.85.73.15 1.5.23 2.28.23 5.52 0 10-4.03 10-9S17.52 2 12 2zm3.8 11.8h-1.6v-3.5l-1.7 2.5h-1l-1.7-2.5v3.5H8.2V8.2h1.6l2.2 3.2 2.2-3.2h1.6v5.6z"/></svg>
+            МАКС
+          </a>
+          <a href="https://vk.ru/club242443423" target="_blank" rel="noopener" class="btn btn-vk btn-sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z"/></svg>
+            ВКонтакте
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Адреса -->
+  <section id="locations" style="padding-top: 8px;">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">🏠 Ждём в гости</span>
+          <h2 class="section-title">Наши блинные в Невском районе</h2>
+        </div>
+      </div>
+
+      <div class="locations-grid">
+        <div class="location-card">
+          <div class="location-status">
+            <span class="online-dot"></span> БЛИННАЯ №1 • НЕВСКИЙ РАЙОН
+          </div>
+          <h3>📍 ул. Коллонтай, 10А</h3>
+          <p style="color: var(--gray); font-size: 14px;">Уютная блинная рядом с метро Проспект Большевиков.</p>
+          <ul class="location-info-list">
+            <li><strong>⏰ Ежедневно (Пн–Вс):</strong> 09:30 – 21:00</li>
+            <li><strong>🛵 Доставка:</strong> бесплатно по Невскому району</li>
+          </ul>
+          <a href="https://yandex.com/maps/org/blinnik/130948934106?si=1prc393rbgzhn4jfdv4pehr8zr" target="_blank" rel="noopener" class="btn btn-yellow btn-sm btn-ymaps">
+            <span class="ymaps-pin-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2C7.86 2 4.5 5.26 4.5 9.28c0 5.36 7.5 12.72 7.5 12.72s7.5-7.36 7.5-12.72C19.5 5.26 16.14 2 12 2Z" fill="#FF3B30" stroke="#141414" stroke-width="2"/><circle cx="12" cy="9.2" r="3" fill="#FFFFFF"/></svg></span> Открыть на Яндекс.Картах
+          </a>
+        </div>
+
+        <div class="location-card">
+          <div class="location-status">
+            <span class="online-dot"></span> БЛИННАЯ №2 • НЕВСКИЙ РАЙОН
+          </div>
+          <h3>📍 ул. Дыбенко, 14к1</h3>
+          <p style="color: var(--gray); font-size: 14px;">Свежие горячие блины рядом с метро Улица Дыбенко.</p>
+          <ul class="location-info-list">
+            <li><strong>⏰ Будни (Пн–Пт):</strong> 09:00 – 21:00</li>
+            <li><strong>⏰ Выходные (Сб–Вс):</strong> 10:00 – 22:00</li>
+            <li><strong>🛵 Доставка:</strong> бесплатно по Невскому району</li>
+          </ul>
+          <a href="https://yandex.com/maps/org/blinnik/159151329083?si=1prc393rbgzhn4jfdv4pehr8zr" target="_blank" rel="noopener" class="btn btn-yellow btn-sm btn-ymaps">
+            <span class="ymaps-pin-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2C7.86 2 4.5 5.26 4.5 9.28c0 5.36 7.5 12.72 7.5 12.72s7.5-7.36 7.5-12.72C19.5 5.26 16.14 2 12 2Z" fill="#FF3B30" stroke="#141414" stroke-width="2"/><circle cx="12" cy="9.2" r="3" fill="#FFFFFF"/></svg></span> Открыть на Яндекс.Картах
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Почему выбирают Блинник -->
+  <section style="padding-top: 28px; padding-bottom: 28px;">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag" style="background: var(--black); color: var(--yellow);">★ О нашей кухне</span>
+          <h2 class="section-title">Почему гости возвращаются в «Блинник»</h2>
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🥞</div>
+          <h3>Печём при вас</h3>
+          <p>Каждый блин выпекаем с пылу с жару на раскалённой блиннице — никаких заготовок из холодильника.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🧀</div>
+          <h3>Щедрые начинки</h3>
+          <p>Не жалеем слабосолёную форель, мясные начинки, тянущийся сыр, творог и орехи — блины получаются по-настоящему сытными.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⏱️</div>
+          <h3>Удобно с собой</h3>
+          <p>Надёжно упаковываем блины, сырники, котлеты по-киевски и напитки, чтобы удобно взять по дороге к метро или домой.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🛵</div>
+          <h3>0 ₽ доставка рядом</h3>
+          <p>Бесплатная доставка по Невскому району через Яндекс.Еду и Delivery Club — привозим горячими.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Частые вопросы -->
+  <section style="padding-top: 12px; padding-bottom: 44px;">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">❓ Полезно знать</span>
+          <h2 class="section-title">Частые вопросы гостей</h2>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Куда действует бесплатная доставка?</summary>
+          <p>Бесплатная доставка действует по Невскому району Санкт-Петербурга вокруг наших блинных на ул. Коллонтай, 10А и ул. Дыбенко, 14к1 через Яндекс.Еду и Delivery Club.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Можно ли добавить сметану, сгущёнку или джем?</summary>
+          <p>Да! К любому блину или сырникам можно добавить порцию топпинга (40 г): сметана или сгущёнка — +30 ₽, вишня, клубника, абрикос или инжир — +60 ₽.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Можно ли забрать заказ самовывозом без ожидания?</summary>
+          <p>Конечно — заходите в любую из наших блинных на Коллонтай, 10А или Дыбенко, 14к1. Готовим быстро и аккуратно упаковываем с собой.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Что есть кроме блинов?</summary>
+          <p>В меню есть румяные сырники (порции по 2 и 3 штуки), сочные котлеты по-киевски, нагетсы, стрипсы, драники, ягодные морсы и газированные лимонады.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Система лояльности -->
+  <section id="loyalty" class="loyalty-section">
+    <div class="container">
+      <div class="loyalty-banner">
+        <div class="loyalty-grid">
+          <div>
+            <span class="section-tag">🎁 Карта лояльности «Блинник»</span>
+            <h2 class="section-title">Копите бонусы 5% и получайте подарки</h2>
+            <p style="margin-top: 10px; font-size: 14.5px; color: #2B2B2B;">
+              Оформите электронную карту «Блинник» за пару секунд по ссылке или QR-коду — ваша карта всегда будет под рукой в телефоне!
+            </p>
+
+            <div class="loyalty-perks-grid">
+              <div class="loyalty-perk-card">
+                <div class="loyalty-perk-title">✨ 5% кэшбэк бонусами</div>
+                <div class="loyalty-perk-text">
+                  Возвращаем <strong>5% бонусами</strong> с каждой покупки. Бонусами можно оплатить <strong>до 50%</strong> стоимости заказа (действуют 180 дней).
+                </div>
+              </div>
+
+              <div class="loyalty-perk-card">
+                <div class="loyalty-perk-title">🥳 100 + 200 бонусов</div>
+                <div class="loyalty-perk-text">
+                  <strong>100 приветственных бонусов</strong> сразу после регистрации и <strong>200 бонусов</strong> в день рождения (действуют 14 дней).
+                </div>
+              </div>
+
+              <div class="loyalty-perk-card">
+                <div class="loyalty-perk-title">🧋 Акция 5 + 1 кофе</div>
+                <div class="loyalty-perk-text">
+                  Купите <strong>5 чашек кофе</strong> в течение 30 дней — <strong>шестую</strong> получите в подарок!
+                </div>
+              </div>
+
+              <div class="loyalty-perk-card">
+                <div class="loyalty-perk-title">🥞 Неделя с нами</div>
+                <div class="loyalty-perk-text">
+                  Возьмите <strong>6 блинов</strong> в течение одной недели — <strong>седьмой блинчик с маслом</strong> в подарок!
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="loyalty-card-widget">
+            <div class="loyalty-card-badge">🔥 Регистрация за 10 секунд</div>
+            <div class="qr-box" title="Наведите камеру телефона, чтобы открыть карту лояльности">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=https%3A%2F%2Fsabyget.ru%2Fgo%2F8OLJlnYv" alt="QR-код карты лояльности Блинник" />
+            </div>
+            <p style="font-size: 12.5px; color: #E5E5E5; margin-bottom: 14px;">
+              Наведите камеру на QR-код или нажмите кнопку ниже, чтобы выпустить карту:
+            </p>
+            <div class="loyalty-actions">
+              <a href="https://sabyget.ru/go/8OLJlnYv" target="_blank" rel="noopener" class="btn btn-yellow" style="width: 100%; font-size: 16px;">
+                🎁 Оформить карту лояльности
+              </a>
+              <a href="https://t.me/blinnik_love" target="_blank" rel="noopener" class="btn btn-tg btn-sm" style="width: 100%;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                Пост и акции в нашем Telegram
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+            <div class="brand-logo-wrap" style="width: 44px; height: 44px; border-radius: 12px;">
+              <img src="img/logo.png" alt="Логотип Блинник" onerror="this.style.display='none'; this.parentElement.innerHTML='<b>🥞</b>';" />
+            </div>
+            <div class="brand-title" style="font-size: 28px; margin-bottom: 0;">Блинник</div>
+          </div>
+          <p style="color: var(--gray); font-size: 13.5px; max-width: 340px;">
+            Сеть блинных в Невском районе Санкт-Петербурга. 24 вида блинов, сырники, котлеты по-киевски, закуски и напитки каждый день.
+          </p>
+        </div>
+
+        <div>
+          <h4 style="font-family: 'Oswald', sans-serif; font-size: 18px; margin-bottom: 10px;">📍 Адреса и время работы</h4>
+          <p style="font-size: 14px; margin-bottom: 3px;">
+            <a href="https://yandex.com/maps/org/blinnik/130948934106?si=1prc393rbgzhn4jfdv4pehr8zr" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;"><strong>ул. Коллонтай, 10А</strong></a>
+          </p>
+          <p style="font-size: 13px; color: var(--gray); margin-bottom: 10px;">⏰ Ежедневно: 09:30 – 21:00</p>
+          <p style="font-size: 14px; margin-bottom: 3px;">
+            <a href="https://yandex.com/maps/org/blinnik/159151329083?si=1prc393rbgzhn4jfdv4pehr8zr" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;"><strong>ул. Дыбенко, 14к1</strong></a>
+          </p>
+          <p style="font-size: 13px; color: var(--gray);">⏰ Пн–Пт: 09:00 – 21:00 • Сб–Вс: 10:00 – 22:00</p>
+        </div>
+
+        <div>
+          <h4 style="font-family: 'Oswald', sans-serif; font-size: 18px; margin-bottom: 6px;">🛵 Доставка и наши соцсети</h4>
+          <p style="font-size: 12.5px; color: var(--gray); margin-bottom: 12px;">
+            Заказ доставки — в Яндекс.Еде и Delivery Club. В Telegram, МАКС и ВК выкладываем новости и новинки.
+          </p>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+            <a href="https://eda.yandex.ru/restaurant/blinnik_kv5js?utm_campaign=android&utm_medium=referral&utm_source=rst_shared_link" target="_blank" rel="noopener" class="btn btn-yellow btn-sm">🟡 Яндекс.Еда</a>
+            <a href="https://market-delivery.yandex.ru/restaurant/blinnik_kv5js?utm_campaign=dc_app_android&utm_medium=referral&utm_source=rst_shared_link" target="_blank" rel="noopener" class="btn btn-green btn-sm">🟢 Delivery Club</a>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a href="https://t.me/blinnik_love" target="_blank" rel="noopener" class="btn btn-tg btn-sm">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+              Telegram
+            </a>
+            <a href="https://max.ru/join/0Fl7q79q72HmagP3XiIOVDYPb-ST7lpOJnuAqcQHTi4" target="_blank" rel="noopener" class="btn btn-max btn-sm">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.03 2 11c0 2.76 1.4 5.23 3.6 6.88-.18 1.42-.85 2.75-1.45 3.63-.21.31.05.72.42.66 1.85-.31 3.85-1.08 5.15-1.85.73.15 1.5.23 2.28.23 5.52 0 10-4.03 10-9S17.52 2 12 2zm3.8 11.8h-1.6v-3.5l-1.7 2.5h-1l-1.7-2.5v3.5H8.2V8.2h1.6l2.2 3.2 2.2-3.2h1.6v5.6z"/></svg>
+              МАКС
+            </a>
+            <a href="https://vk.ru/club242443423" target="_blank" rel="noopener" class="btn btn-vk btn-sm">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z"/></svg>
+              ВК
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Блинник — Санкт-Петербург, Невский район.</span>
+        <span>🥞 Блины • Сырники • Закуски • Напитки</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно просмотра фото (1:1) и описания -->
+  <div class="modal-overlay" id="dishModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeDishModal()" aria-label="Закрыть">&times;</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const YANDEX_EDA_URL = "https://eda.yandex.ru/restaurant/blinnik_kv5js?utm_campaign=android&utm_medium=referral&utm_source=rst_shared_link";
+    const DELIVERY_CLUB_URL = "https://market-delivery.yandex.ru/restaurant/blinnik_kv5js?utm_campaign=dc_app_android&utm_medium=referral&utm_source=rst_shared_link";
+
+    const menuItems = [
+      // 1. Сытные блины
+      {
+        id: 1,
+        image: "img/бекон.png",
+        name: "С омлетом, беконом и пармезаном",
+        desc: "Воздушный омлет, поджаренный бекон и выдержанный пармезан",
+        fullDesc: "Идеальный утренний баланс: пышный омлет, хрустящий бекон с дымком и пикантный пармезан в тонком золотистом блине.",
+        price: 350,
+        weight: "220г",
+        category: "savoury",
+        catLabel: "🥩 Сытный блин",
+        badges: []
+      },
+      {
+        id: 2,
+        image: "img/4 сыра.png",
+        name: "4 сыра",
+        desc: "Тянущаяся моцарелла, ореховый маасдам, горгонзола и пармезан",
+        fullDesc: "Настоящий сырный праздник: горячая тягучая моцарелла, сладковатый маасдам, дерзкая горгонзола и солоноватый пармезан.",
+        price: 285,
+        weight: "190г",
+        category: "savoury",
+        catLabel: "🧀 Сытный блин",
+        badges: []
+      },
+      {
+        id: 3,
+        image: "img/мясной.png",
+        name: "Мясной",
+        desc: "Сочная рубленая говядина с карамелизованным золотистым луком",
+        fullDesc: "Сытный мясной блин с сочной говядиной, душистыми специями и сладковатым жареным лучком.",
+        price: 335,
+        weight: "210г",
+        category: "savoury",
+        catLabel: "🥩 Сытный блин",
+        badges: []
+      },
+      {
+        id: 4,
+        image: "img/буритто.png",
+        name: "Буррито",
+        desc: "Пряный говяжий фарш в насыщенном соусе, сочные овощи и тянущаяся моцарелла",
+        fullDesc: "Яркий острый блин в стиле буррито: насыщенный мясной соус, свежие овощные нотки и расплавленная моцарелла.",
+        price: 350,
+        weight: "270г",
+        category: "savoury",
+        catLabel: "🌶️ Сытный • Острый",
+        spicy: true,
+        badges: ["ОРИГ.", "🌶️ ОСТР."]
+      },
+      {
+        id: 5,
+        image: "img/ветчина.png",
+        name: "С ветчиной и сыром",
+        desc: "Нежная ветчина и дуэт расплавленных сыров маасдам и моцарелла",
+        fullDesc: "Беспроигрышная классика: сочная ветчина и тягучий сыр внутри горячего блина.",
+        price: 320,
+        weight: "220г",
+        category: "savoury",
+        catLabel: "🥩 Сытный блин",
+        badges: []
+      },
+      {
+        id: 6,
+        image: "img/окорок.png",
+        name: "С окороком",
+        desc: "Ароматный тамбовский окорок, хрустящий салат, маринованный огурчик и перечный соус",
+        fullDesc: "Выразительный вкус копчёно-пряного окорока, свежесть салата, кислинка огурчика и пикантный перечный соус.",
+        price: 350,
+        weight: "270г",
+        category: "savoury",
+        catLabel: "🥩 Сытный блин",
+        badges: []
+      },
+      {
+        id: 7,
+        image: "img/охота.png",
+        name: "Охотничий",
+        desc: "Охотничьи колбаски, фасоль, кукуруза, копчёный сыр, огурчик и томатный соус",
+        fullDesc: "Мощный сытный блин на 340 г с копчёными нотками, пикантными колбасками, фасолью, кукурузой и огурчиком.",
+        price: 360,
+        weight: "340г",
+        category: "savoury",
+        catLabel: "🥩 Сытный блин",
+        badges: []
+      },
+      {
+        id: 8,
+        image: "img/корея.png",
+        name: "Хрустящий цыплёнок",
+        desc: "Аппетитная курица, хрустящий айсберг, пряная морковь по-корейски, огурчик и соус",
+        fullDesc: "Яркий хруст и остринка: сочная курица, свежий айсберг, пикантная корейская морковь и фирменный соус.",
+        price: 250,
+        weight: "240г",
+        category: "savoury",
+        catLabel: "🌶️ Сытный • Острый",
+        spicy: true,
+        badges: ["ОРИГ.", "🌶️ ОСТР."]
+      },
+      {
+        id: 9,
+        image: "img/кура грибы.png",
+        name: "Курица-трюфельный соус",
+        desc: "Нежное куриное филе в сливочно-грибном соусе с тонким ароматом трюфеля",
+        fullDesc: "Бархатистый грибной соус с трюфельной нотой обволакивает сочное куриное филе внутри горячего блина.",
+        price: 340,
+        weight: "250г",
+        category: "savoury",
+        catLabel: "🍗 Сытный блин",
+        badges: []
+      },
+      {
+        id: 10,
+        image: "img/огурцы копченый сыр.png",
+        name: "Фирменный",
+        desc: "Сочная курица, нежное пюре, копчёный сыр, маринованные огурчики и лук",
+        fullDesc: "Наш фирменный хит: сытное пюре, нежная курица, дымный копчёный сыр и бодрящая кислинка огурчиков.",
+        price: 315,
+        weight: "250г",
+        category: "savoury",
+        catLabel: "⭐ Сытный • Хит",
+        badges: []
+      },
+      {
+        id: 11,
+        image: "img/рыба сыр.png",
+        name: "С форелью и сыром",
+        desc: "Нежная форель слабой соли и шелковистый сливочный сыр",
+        fullDesc: "Деликатное сочетание малосольной красной рыбы и мягкого сливочного сыра в тонком блине.",
+        price: 450,
+        weight: "230г",
+        category: "savoury",
+        catLabel: "🐟 Сытный блин",
+        badges: []
+      },
+      {
+        id: 12,
+        image: "img/угорь.png",
+        name: "Угорь филадельфия",
+        desc: "Нежный угорь, густой соус унаги и сливочный крем-чиз",
+        fullDesc: "Глубокий карамельно-пряный вкус унаги, нежный угорь и прохладный сливочный крем-чиз внутри тёплого блина.",
+        price: 480,
+        weight: "200г",
+        category: "savoury",
+        catLabel: "🐟 Сытный блин",
+        badges: []
+      },
+
+      // 2. Овощные блины
+      {
+        id: 13,
+        image: "img/вешенки.png",
+        name: "Вешенки с картофельным пюре",
+        desc: "Ароматные вешенки и нежное картофельное пюре с обжаренным луком",
+        fullDesc: "По-домашнему уютное сочетание: бархатистое картофельное пюре, сладковатый жареный лук и румяные вешенки.",
+        price: 350,
+        weight: "220г",
+        category: "veg",
+        catLabel: "🥬 Овощной блин",
+        badges: []
+      },
+      {
+        id: 14,
+        image: "img/капуста.png",
+        name: "С капустой",
+        desc: "Нежно томлёная капуста с морковью и домашними специями",
+        fullDesc: "Мягкая, сочная капуста, бережно протушенная до аппетитной сладости в тонком румяном блине.",
+        price: 180,
+        weight: "230г",
+        category: "veg",
+        catLabel: "🥬 Овощной блин",
+        badges: []
+      },
+
+      // 3. Сладкие блины
+      {
+        id: 15,
+        image: "img/творог.png",
+        name: "Со взбитым творогом",
+        desc: "Воздушный взбитый творог с прохладной сметаной",
+        fullDesc: "Нежный кремовый творог и освежающая сметана — мягкая классика, которая тает во рту.",
+        price: 270,
+        weight: "250г",
+        category: "sweet",
+        catLabel: "🍓 Сладкий блин",
+        badges: []
+      },
+      {
+        id: 16,
+        image: "img/рикотта.png",
+        name: "С рикоттой и джемом",
+        desc: "Бархатистая рикотта с ягодным или фруктовым джемом на выбор",
+        fullDesc: "Воздушная сливочная рикотта в дуэте с ярким джемом из вишни, клубники или спелого абрикоса.",
+        price: 290,
+        weight: "240г",
+        category: "sweet",
+        catLabel: "🍓 Сладкий блин",
+        optionsLabel: "Джем на выбор:",
+        options: ["🍒 Вишня", "🍓 Клубника", "🍑 Абрикос"],
+        badges: []
+      },
+      {
+        id: 17,
+        image: "img/камамбер.png",
+        name: "С камамбером и инжиром",
+        desc: "Сливочный камамбер с тягучей сердцевиной и пряный инжирный конфитюр",
+        fullDesc: "Изысканное сочетание тёплого сыра камамбер и густого янтарного конфитюра из инжира.",
+        price: 340,
+        weight: "220г",
+        category: "sweet",
+        catLabel: "🍓 Сладкий блин",
+        badges: []
+      },
+      {
+        id: 18,
+        image: "img/с маслом.png",
+        name: "С маслом",
+        desc: "Горячий блин с тающим сливочным маслом — база под любой топпинг",
+        fullDesc: "Чистый вкус свежеиспечённого блина со сливочным маслом. Добавьте сметану или сгущёнку (+30 ₽) либо ягодный/фруктовый топпинг (+60 ₽).",
+        price: 120,
+        weight: "130г",
+        category: "sweet",
+        catLabel: "🍓 Сладкий блин",
+        badges: []
+      },
+      {
+        id: 19,
+        image: "img/груша.png",
+        name: "Груша блю чиз с арахисом",
+        desc: "Нежная груша в пряном сиропе, крем-чиз, горгонзола и хрустящий арахис",
+        fullDesc: "Контраст сладкой груши, сливочного крем-чиза, пикантной горгонзолы и поджаренного арахиса в каждом кусочке.",
+        price: 290,
+        weight: "200г",
+        category: "sweet",
+        catLabel: "🍓 Сладкий блин",
+        badges: []
+      },
+      {
+        id: 20,
+        image: "img/пекан.png",
+        name: "Кленовый пекан",
+        desc: "Хрустящий орех пекан, душистый кленовый сироп и сливочное масло",
+        fullDesc: "Тёплый десертный блин с маслянистым орехом пекан и тягучим кленовым сиропом с глубоким карамельным ароматом.",
+        price: 370,
+        weight: "170г",
+        category: "sweet",
+        catLabel: "🍓 Сладкий блин",
+        badges: []
+      },
+      {
+        id: 21,
+        image: "img/пастила.png",
+        name: "С пастилой, мёдом и корицей",
+        desc: "Воздушная белёвская пастила, цветочный мёд, сливочное масло и тёплая корица",
+        fullDesc: "Нежная яблочная пастила, аромат корицы и жидкий мёд, раскрывающиеся в тепле свежего блина.",
+        price: 230,
+        weight: "210г",
+        category: "sweet",
+        catLabel: "🍓 Сладкий блин",
+        badges: []
+      },
+      {
+        id: 22,
+        image: "img/шоколад.png",
+        name: "С шоколадом",
+        desc: "Щедрый слой растопленного шоколада в горячем румяном блине",
+        fullDesc: "Насыщенный шоколадный вкус: тёплый блин бережно плавит шоколад, делая каждый укус особенно нежным.",
+        price: 270,
+        weight: "160г",
+        category: "sweet",
+        catLabel: "🍓 Сладкий блин",
+        badges: []
+      },
+      {
+        id: 23,
+        image: "img/орех.png",
+        name: "Солёная карамель с арахисом",
+        desc: "Тягучая солёная карамель и хрустящий жареный арахис",
+        fullDesc: "Любимый контраст сладкой карамели, лёгкой соли и орехового хруста в горячем блине.",
+        price: 180,
+        weight: "170г",
+        category: "sweet",
+        catLabel: "🍓 Сладкий блин",
+        badges: []
+      },
+      {
+        id: 24,
+        image: "img/халва.png",
+        name: "С халвой",
+        desc: "Рассыпчатая подсолнечная халва с насыщенным орехово-семечковым вкусом",
+        fullDesc: "Ароматная халва, которая согревается от теста и превращается в нежную сладкую начинку.",
+        price: 170,
+        weight: "170г",
+        category: "sweet",
+        catLabel: "🍓 Сладкий блин",
+        badges: []
+      },
+
+      // 4. Сырники
+      {
+        id: 25,
+        image: "img/сырники2.jpg",
+        name: "2 сырника",
+        desc: "Порция из 2 румяных сырников на тарелке. Топпинги за доплату: сметана/сгущёнка +30 ₽, вишня/клубника/абрикос/инжир +60 ₽",
+        fullDesc: "Два пышных румяных сырника на тарелке (140 г).",
+        price: 190,
+        weight: "140гр",
+        category: "syrniki",
+        catLabel: "🥞 Сырники",
+        badges: []
+      },
+      {
+        id: 26,
+        image: "img/сырники3.jpg",
+        name: "3 сырника",
+        desc: "Порция из 3 румяных сырников на тарелке. Топпинги за доплату: сметана/сгущёнка +30 ₽, вишня/клубника/абрикос/инжир +60 ₽",
+        fullDesc: "Три пышных румяных сырника на тарелке (210 г).",
+        price: 270,
+        weight: "210гр",
+        category: "syrniki",
+        catLabel: "🥞 Сырники",
+        badges: []
+      },
+
+      // 5. Котлеты по-киевски и закуски
+      {
+        id: 27,
+        image: "img/киевская.jpg",
+        name: "Котлеты по-киевски",
+        desc: "Сочное куриное филе в хрустящей панировке с ароматным сливочно-зелёным маслом внутри",
+        fullDesc: "Хрустящая золотистая корочка снаружи, нежное куриное филе и тающее сливочное масло с зеленью внутри.",
+        price: 270,
+        weight: "горячее",
+        category: "snacks",
+        catLabel: "🍗 Горячее • Закуски",
+        badges: ["🔥 ХИТ"]
+      },
+      {
+        id: 28,
+        image: "img/наггетсы.jpg",
+        name: "Нагетсы",
+        desc: "Хрустящие кусочки нежного куриного филе в золотистой панировке",
+        fullDesc: "Куриные нагетсы с хрустящей корочкой.",
+        price: null,
+        weight: "закуска",
+        category: "snacks",
+        catLabel: "🍗 Закуски",
+        badges: []
+      },
+      {
+        id: 29,
+        image: "img/стрипсы.jpg",
+        name: "Стрипсы",
+        desc: "Сочные длинные полоски куриного филе в хрустящей панировке",
+        fullDesc: "Хрустящие куриные стрипсы из цельного филе.",
+        price: null,
+        weight: "закуска",
+        category: "snacks",
+        catLabel: "🍗 Закуски",
+        badges: []
+      },
+      {
+        id: 30,
+        image: "img/драники.jpg",
+        name: "Драники",
+        desc: "Румяные картофельные драники с хрустящей корочкой",
+        fullDesc: "Золотистые картофельные драники.",
+        price: null,
+        weight: "закуска",
+        category: "snacks",
+        catLabel: "🥔 Закуски",
+        badges: []
+      },
+
+      // 6. Напитки (розничные цены: лимонады 160 ₽, морс 0.5л 215 ₽, морс 0.25л 140 ₽, горячие 0.3л и морс 0.3л в стакане)
+      {
+        id: 31,
+        image: "img/грин.jpg",
+        name: "Green Aiwa сильногазированный",
+        desc: "Освежающий сильногазированный напиток Green Aiwa",
+        fullDesc: "Сильногазированный напиток Green Aiwa Premium в стеклянной бутылке 500 ml.",
+        price: 160,
+        weight: "500 ml",
+        category: "drinks",
+        catLabel: "🥤 Напитки",
+        badges: []
+      },
+      {
+        id: 32,
+        image: "img/голубой.jpg",
+        name: "Blue Agava сильногазированный",
+        desc: "Сильногазированный напиток Blue Agava",
+        fullDesc: "Сильногазированный напиток Blue Agava Premium в стеклянной бутылке 500 ml.",
+        price: 160,
+        weight: "500 ml",
+        category: "drinks",
+        catLabel: "🥤 Напитки",
+        badges: []
+      },
+      {
+        id: 33,
+        image: "img/лимончелло.jpg",
+        name: "Limoncello сильногазированный",
+        desc: "Цитрусовый сильногазированный напиток Limoncello",
+        fullDesc: "Сильногазированный напиток Limoncello Premium в стеклянной бутылке 500 ml.",
+        price: 160,
+        weight: "500 ml",
+        category: "drinks",
+        catLabel: "🍋 Напитки",
+        badges: []
+      },
+      {
+        id: 34,
+        image: "img/розовый.jpg",
+        name: "Rose Guava сильногазированный",
+        desc: "Сильногазированный напиток Rose Guava",
+        fullDesc: "Сильногазированный напиток Rose Guava Premium в стеклянной бутылке 500 ml.",
+        price: 160,
+        weight: "500 ml",
+        category: "drinks",
+        catLabel: "🥤 Напитки",
+        badges: []
+      },
+      {
+        id: 35,
+        image: "img/черный.jpg",
+        name: "Formen Black & Sweet Premium",
+        desc: "Лимонад Formen Black & Sweet Premium сильногазированный",
+        fullDesc: "Тёмный пряно-сладкий лимонад Story Limon Black & Sweet Premium, 500 ml.",
+        price: 160,
+        weight: "500 ml",
+        category: "drinks",
+        catLabel: "🥤 Напитки",
+        badges: []
+      },
+      {
+        id: 36,
+        image: "img/дюшес.jpg",
+        name: "Лимонад Дюшес газированный",
+        desc: "Классический грушевый лимонад Дюшес",
+        fullDesc: "Янтарный грушевый лимонад Story Limon Дюшес в стеклянной бутылке 500 ml.",
+        price: 160,
+        weight: "500 ml",
+        category: "drinks",
+        catLabel: "🍐 Напитки",
+        badges: []
+      },
+      {
+        id: 37,
+        image: "img/классический.jpg",
+        name: "Лимонад Классический",
+        desc: "Сильногазированный лимонад Классический",
+        fullDesc: "Светлый цитрусовый лимонад Story Limon Классический, 500 ml.",
+        price: 160,
+        weight: "500 ml",
+        category: "drinks",
+        catLabel: "🍋 Напитки",
+        badges: []
+      },
+      {
+        id: 38,
+        image: "img/мумбаи.jpg",
+        name: "Лимонад Мум Баи",
+        desc: "Сильногазированный лимонад Мум Баи",
+        fullDesc: "Светло-зелёный освежающий лимонад Story Limon Мум Баи, 500 ml.",
+        price: 160,
+        weight: "500 ml",
+        category: "drinks",
+        catLabel: "🥤 Напитки",
+        badges: []
+      },
+      {
+        id: 39,
+        image: "img/тусе.jpg",
+        name: "Лимонад ТуСэ",
+        desc: "Сильногазированный лимонад ТуСэ",
+        fullDesc: "Яркий оранжевый лимонад Story Limon ТуСэ, 500 ml.",
+        price: 160,
+        weight: "500 ml",
+        category: "drinks",
+        catLabel: "🍊 Напитки",
+        badges: []
+      },
+      {
+        id: 40,
+        image: "img/шаудан.jpg",
+        name: "Лимонад Шау Дан",
+        desc: "Сильногазированный лимонад Шау Дан",
+        fullDesc: "Солнечно-жёлтый лимонад Story Limon Шау Дан, 500 ml.",
+        price: 160,
+        weight: "500 ml",
+        category: "drinks",
+        catLabel: "🥤 Напитки",
+        badges: []
+      },
+      {
+        id: 41,
+        image: "img/брусника250.jpg",
+        name: "Морс брусничный 0,25",
+        desc: "Ягодный брусничный морс 250 ml",
+        fullDesc: "Пастеризованный брусничный морс прямого отжима в стеклянной бутылочке 250 ml с золотистой крышкой.",
+        price: 140,
+        weight: "250 ml",
+        category: "drinks",
+        catLabel: "🍒 Морсы",
+        badges: []
+      },
+      {
+        id: 42,
+        image: "img/брусника500.jpg",
+        name: "Морс брусничный 0,5",
+        desc: "Ягодный брусничный морс 500 ml",
+        fullDesc: "Пастеризованный брусничный морс прямого отжима в стеклянной бутылочке 500 ml.",
+        price: 215,
+        weight: "500 ml",
+        category: "drinks",
+        catLabel: "🍒 Морсы",
+        badges: []
+      },
+      {
+        id: 43,
+        image: "img/клюква500.jpg",
+        name: "Морс клюквенный 0,5",
+        desc: "Ягодный клюквенный морс 500 ml",
+        fullDesc: "Пастеризованный клюквенный морс прямого отжима в стеклянной бутылочке 500 ml.",
+        price: 215,
+        weight: "500 ml",
+        category: "drinks",
+        catLabel: "🫐 Морсы",
+        badges: []
+      },
+      {
+        id: 44,
+        image: "img/пунш300.jpg",
+        name: "Пунш 0,3 л горячий в стакане",
+        desc: "Ароматный горячий пунш в стакане 0,3 л",
+        fullDesc: "Согревающий горячий пунш со специями и фруктовыми нотами, подаётся в стакане 0,3 л.",
+        price: 160,
+        weight: "0,3 л",
+        category: "drinks",
+        catLabel: "🔥 Горячие напитки",
+        badges: []
+      },
+      {
+        id: 45,
+        image: "img/глинтвейн300.jpg",
+        name: "Глинтвейн 0,3 л горячий в стакане",
+        desc: "Пряный горячий глинтвейн в стакане 0,3 л",
+        fullDesc: "Ароматный горячий глинтвейн с корицей, гвоздикой и цитрусами, подаётся в стакане 0,3 л.",
+        price: 190,
+        weight: "0,3 л",
+        category: "drinks",
+        catLabel: "🔥 Горячие напитки",
+        badges: []
+      },
+      {
+        id: 46,
+        image: "img/морс300.jpg",
+        name: "Морс брусника/клюква 0,3 л в стакане",
+        desc: "Ягодный морс из брусники или клюквы в стакане 0,3 л",
+        fullDesc: "Освежающий или тёплый ягодный морс из брусники или клюквы в стакане 0,3 л.",
+        price: 130,
+        weight: "0,3 л",
+        category: "drinks",
+        catLabel: "🍒 Морсы",
+        badges: []
+      }
+    ];
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById("mobileDrawer");
+      const btn = document.getElementById("burgerBtn");
+      const isOpen = drawer.classList.toggle("open");
+      btn.classList.toggle("open", isOpen);
+      btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    }
+
+    function closeMobileMenu() {
+      const drawer = document.getElementById("mobileDrawer");
+      const btn = document.getElementById("burgerBtn");
+      drawer.classList.remove("open");
+      btn.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+    }
+
+    function getPhotoHTML(item, isModal = false) {
+      const cls = isModal ? "" : 'class="dish-photo"';
+      return `
+        <img
+          src="${item.image}"
+          alt=""
+          ${cls}
+          onerror="this.outerHTML='<div class=\'photo-placeholder\'><span>🥞 Фото скоро</span></div>'"
+        />
+      `;
+    }
+
+    function formatPriceBadge(item) {
+      if (typeof item.price === "number") {
+        return `
+          <div class="price-burst">
+            <span class="price">${item.price}&nbsp;₽</span>
+            <span class="weight">${item.weight}</span>
+          </div>
+        `;
+      }
+      return `
+        <div class="price-burst tbd">
+          <span class="price">Цена скоро</span>
+          <span class="weight">${item.weight}</span>
+        </div>
+      `;
+    }
+
+    const menuGrid = document.getElementById("menuGrid");
+    const searchInput = document.getElementById("menuSearch");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    let currentFilter = "all";
+    let currentSearch = "";
+
+    function renderMenu() {
+      const filtered = menuItems.filter(item => {
+        const matchesFilter =
+          currentFilter === "all" ||
+          (currentFilter === "spicy" && item.spicy) ||
+          item.category === currentFilter;
+
+        const q = currentSearch.trim().toLowerCase();
+        const matchesSearch =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.catLabel.toLowerCase().includes(q);
+
+        return matchesFilter && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        menuGrid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 36px; background: #FFF; border: 3px solid #141414; border-radius: 20px;">
+            <h3>😕 По вашему запросу ничего не нашлось</h3>
+            <p style="color: #5E5E5E; margin-top: 8px;">Попробуйте сбросить фильтр или изменить поисковый запрос.</p>
+          </div>
+        `;
+        return;
+      }
+
+      menuGrid.innerHTML = filtered.map(item => {
+        const badgesHTML = item.badges.map(b => {
+          const cls = b.includes("ОСТР.") ? "badge-spicy" : (b.includes("ТОППИНГ") ? "badge-top" : "badge-orig");
+          return `<span class="badge-pill ${cls}">${b}</span>`;
+        }).join("");
+
+        const optionsHTML = item.options ? `
+          <div class="option-selector">
+            <span class="option-label">${item.optionsLabel}</span>
+            <div class="option-chips">
+              ${item.options.map((opt, idx) => `
+                <button type="button" class="option-chip ${idx === 0 ? 'selected' : ''}" onclick="selectChip(this)">${opt}</button>
+              `).join("")}
+            </div>
+          </div>
+        ` : "";
+
+        return `
+          <article class="menu-card">
+            <div>
+              <div class="card-visual" onclick="openDishModal(${item.id})" title="Нажмите, чтобы открыть фото 1:1 и описание">
+                ${formatPriceBadge(item)}
+                ${getPhotoHTML(item, false)}
+                ${badgesHTML ? `<div class="card-badges">${badgesHTML}</div>` : ""}
+              </div>
+              <h3 class="card-title">${item.name}</h3>
+              <p class="card-desc"><strong>Состав:</strong> ${item.desc}</p>
+              ${optionsHTML}
+              <div class="card-details-wrap">
+                <button type="button" class="btn-details" onclick="openDishModal(${item.id})">
+                  🔍 Фото и описание
+                </button>
+              </div>
+            </div>
+
+            <div class="card-footer">
+              <div class="order-links-row">
+                <a href="${YANDEX_EDA_URL}" target="_blank" rel="noopener" class="mini-link">🟡 Яндекс.Еда</a>
+                <a href="${DELIVERY_CLUB_URL}" target="_blank" rel="noopener" class="mini-link dc">🟢 Delivery Club</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function selectChip(el) {
+      const parent = el.parentElement;
+      parent.querySelectorAll(".option-chip").forEach(c => c.classList.remove("selected"));
+      el.classList.add("selected");
+    }
+
+    function openDishModal(id) {
+      const item = menuItems.find(m => m.id === id);
+      if (!item) return;
+
+      const priceText = typeof item.price === "number" ? `${item.price}&nbsp;₽` : "Цена уточняется";
+
+      document.getElementById("modalContent").innerHTML = `
+        <div class="modal-photo-square">
+          ${getPhotoHTML(item, true)}
+        </div>
+
+        <span class="section-tag" style="margin-bottom:8px;">${item.catLabel} • ${item.weight} • ${priceText}</span>
+        <h3 style="font-size: 25px; line-height: 1.1; margin-bottom: 8px;">${item.name}</h3>
+        <p style="font-size: 13.5px; font-weight: 700; color: #141414; margin-bottom: 6px;">Состав: ${item.desc}</p>
+        <p style="font-size: 13.5px; color: #5E5E5E; line-height: 1.5; margin-bottom: 14px;">${item.fullDesc}</p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px;">
+          <a href="${YANDEX_EDA_URL}" target="_blank" rel="noopener" class="btn btn-yellow btn-sm">🟡 В Яндекс.Еде</a>
+          <a href="${DELIVERY_CLUB_URL}" target="_blank" rel="noopener" class="btn btn-green btn-sm">🟢 В Delivery Club</a>
+        </div>
+      `;
+
+      document.getElementById("dishModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDishModal() {
+      document.getElementById("dishModal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === "dishModal") {
+        closeDishModal();
+      }
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeDishModal();
+        closeMobileMenu();
+      }
+    });
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderMenu();
+      });
+    });
+
+    searchInput.addEventListener("input", e => {
+      currentSearch = e.target.value;
+      renderMenu();
+    });
+
+    const moodRecommendations = {
+      hungry: {
+        id: 7,
+        badge: "🥩 Максимально сытно",
+        reason: "Большой блин 340 г с охотничьими колбасками, фасолью, кукурузой, копчёным сыром и огурчиком — когда хочется плотно перекусить."
+      },
+      gourmet: {
+        id: 12,
+        badge: "✨ Необычный вкус",
+        reason: "Нежный угорь, сладковатый соус унаги и сливочный крем-чиз внутри горячего блина — яркое сочетание для тех, кто любит пробовать новое."
+      },
+      spicy: {
+        id: 4,
+        badge: "🌶️ Остро и ярко",
+        reason: "Насыщенный блин Буррито с говяжьим фаршем, овощами и тянущейся моцареллой с выразительной остринкой."
+      },
+      sweet: {
+        id: 20,
+        badge: "🍰 К чаю или кофе",
+        reason: "Ароматный кленовый сироп, хрустящий орех пекан и сливочное масло — тёплый десерт, который отлично сочетается с горячим напитком."
+      }
+    };
+
+    function renderMood(moodKey) {
+      const rec = moodRecommendations[moodKey];
+      const item = menuItems.find(m => m.id === rec.id);
+      const container = document.getElementById("quizResult");
+
+      container.innerHTML = `
+        <div class="quiz-result-top">
+          <span class="section-tag" style="margin:0; background: var(--black); color: var(--yellow);">${rec.badge}</span>
+          <span class="quiz-price-pill">${item.price}&nbsp;₽ • ${item.weight}</span>
+        </div>
+        <h3 style="font-size:26px; line-height:1.1; margin-bottom:8px;">${item.name}</h3>
+        <div class="quiz-reason-box">
+          <p style="font-weight:700; font-size:13px; color:#141414; margin-bottom:6px;">Состав: ${item.desc}</p>
+          <p style="font-size:13px; color:#5E5E5E; line-height:1.45; margin:0;">${rec.reason}</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-white btn-sm" onclick="openDishModal(${item.id})">🔍 Фото и описание</button>
+          <a href="${YANDEX_EDA_URL}" target="_blank" rel="noopener" class="btn btn-yellow btn-sm">🟡 Яндекс.Еда</a>
+          <a href="${DELIVERY_CLUB_URL}" target="_blank" rel="noopener" class="btn btn-green btn-sm">🟢 Delivery Club</a>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll(".mood-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mood-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderMood(btn.dataset.mood);
+      });
+    });
+
+    renderMenu();
+    renderMood("hungry");
+  </script>
+</body>
+</html>
