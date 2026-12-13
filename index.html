@@ -6,31 +6,28 @@
   <title>Блинник — Блины, сырники, закуски и напитки в Невском районе СПб</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --yellow: #FFD200;
-      --yellow-hover: #F5C700;
-      --yellow-soft: #FFFBEB;
-      --black: #18181B;
+      --yellow-soft: #FFF7CC;
+      --black: #141414;
       --white: #FFFFFF;
-      --bg-light: #F7F7F8;
-      --gray: #6B7280;
-      --border-color: #E5E7EB;
-      --border-strong: #D1D5DB;
-      --green: #16A34A;
+      --bg-light: #FAFAFA;
+      --gray: #5E5E5E;
+      --green: #22C55E;
       --dc-green: #16A34A;
       --dc-green-hover: #15803D;
-      --red: #DC2626;
+      --red: #E53935;
       --tg-blue: #24A1DE;
       --tg-blue-hover: #1D8CC2;
       --vk-blue: #0077FF;
       --vk-blue-hover: #0062D1;
       --max-purple: #6C3CE9;
       --max-purple-hover: #5828D4;
-      --border: 1px solid var(--border-color);
-      --shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
-      --shadow-sm: 0 2px 6px rgba(17, 24, 39, 0.04);
+      --border: 3px solid #141414;
+      --shadow: 5px 5px 0px #141414;
+      --shadow-sm: 3px 3px 0px #141414;
     }
 
     * {
@@ -46,11 +43,10 @@
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Montserrat', sans-serif;
       background-color: var(--white);
       color: var(--black);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
       overflow-x: clip;
       max-width: 100%;
     }
@@ -60,53 +56,50 @@
     }
 
     h1, h2, h3, .font-display {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      text-transform: none;
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
     }
 
     .container {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Верхняя инфо-строка (спокойная, без бегущей анимации) */
+    /* Бегущая строка */
     .marquee-bar {
       background: var(--black);
-      color: #F3F4F6;
-      padding: 8px 16px;
-      font-size: 12.5px;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-      text-align: center;
+      color: var(--yellow);
+      border-bottom: var(--border);
+      padding: 9px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.06em;
     }
 
     .marquee-track {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      animation: none;
+      display: inline-flex;
+      gap: 36px;
+      animation: marquee 32s linear infinite;
     }
 
-    .marquee-track span:nth-child(n+6) {
-      display: none;
+    .marquee-bar:hover .marquee-track {
+      animation-play-state: paused;
     }
 
-    .marquee-track span:nth-child(1),
-    .marquee-track span:nth-child(3),
-    .marquee-track span:nth-child(5) {
-      display: none;
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
 
-    /* Верхняя панель с адресами */
+    /* Верхняя светлая панель с адресами */
     .top-locations-bar {
-      background: var(--bg-light);
+      background: var(--white);
       color: var(--black);
-      border-bottom: 1px solid var(--border-color);
+      border-bottom: var(--border);
       padding: 10px 0;
     }
 
@@ -119,15 +112,16 @@
     }
 
     .locations-label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--gray);
+      font-family: 'Oswald', sans-serif;
+      font-size: 15px;
+      color: var(--black);
+      letter-spacing: 0.04em;
     }
 
     .locations-pills {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 18px;
       flex-wrap: wrap;
     }
 
@@ -136,49 +130,66 @@
       align-items: center;
       gap: 8px;
       background: var(--white);
-      border: 1px solid var(--border-color);
+      border: 2.5px solid var(--black);
       border-radius: 999px;
-      padding: 5px 12px;
+      padding: 6px 14px;
       color: var(--black);
-      font-size: 12.5px;
-      font-weight: 500;
+      font-size: 13px;
+      font-weight: 600;
       text-decoration: none;
       box-shadow: var(--shadow-sm);
-      transition: border-color 0.15s, background 0.15s;
+      transition: transform 0.15s, background 0.15s;
     }
 
     .location-online-pill:hover {
-      border-color: var(--border-strong);
+      transform: translateY(-2px);
       background: var(--yellow-soft);
     }
 
     .online-dot {
-      width: 7px;
-      height: 7px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: var(--green);
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.75);
       flex-shrink: 0;
+      animation: pulseGreen 1.8s infinite;
+    }
+
+    @keyframes pulseGreen {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.75);
+      }
+      70% {
+        transform: scale(1.15);
+        box-shadow: 0 0 0 7px rgba(34, 197, 94, 0);
+      }
+      100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+      }
     }
 
     .location-hours-badge {
-      background: var(--bg-light);
-      color: var(--gray);
-      border: 1px solid var(--border-color);
+      background: var(--yellow);
+      color: var(--black);
+      border: 1.5px solid var(--black);
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 500;
+      font-size: 11px;
+      font-weight: 700;
       white-space: nowrap;
     }
 
-    /* Чистая белая шапка */
+    /* Основная жёлтая шапка */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-color);
+      background: var(--yellow);
+      border-bottom: var(--border);
+      box-shadow: 0 3px 0 rgba(20, 20, 20, 0.08);
     }
 
     .header-inner {
@@ -187,7 +198,7 @@
       justify-content: space-between;
       gap: 20px;
       padding: 12px 0;
-      min-height: 70px;
+      min-height: 74px;
     }
 
     .brand {
@@ -201,16 +212,17 @@
     }
 
     .brand-logo-wrap {
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
       aspect-ratio: 1 / 1;
-      background: var(--yellow);
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      border-radius: 12px;
+      background: var(--white);
+      border: 2.5px solid var(--black);
+      border-radius: 13px;
       padding: 4px;
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: var(--shadow-sm);
       flex-shrink: 0;
       overflow: hidden;
     }
@@ -222,18 +234,22 @@
     }
 
     .brand-title {
-      font-size: 22px;
-      font-weight: 800;
-      line-height: 1.1;
-      color: var(--black);
-      letter-spacing: -0.02em;
+      font-family: 'Oswald', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--white);
+      -webkit-text-stroke: 2px var(--black);
+      text-shadow: 2.5px 2.5px 0 var(--black);
     }
 
     .brand-sub {
-      font-size: 11.5px;
-      font-weight: 500;
-      color: var(--gray);
-      margin-top: 2px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--black);
+      margin-top: 3px;
     }
 
     .nav-links {
@@ -241,34 +257,44 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
+      background: var(--yellow-soft);
+      border: 2.5px solid var(--black);
+      border-radius: 999px;
+      padding: 4px 5px;
+      box-shadow: var(--shadow-sm);
     }
 
     .nav-links a {
       text-decoration: none;
-      color: #374151;
-      font-weight: 500;
-      font-size: 13.5px;
-      padding: 8px 13px;
-      border-radius: 10px;
-      transition: background 0.15s, color 0.15s;
+      color: var(--black);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: background 0.15s, color 0.15s, transform 0.15s;
       white-space: nowrap;
     }
 
     .nav-links a:hover {
-      background: var(--bg-light);
+      background: var(--white);
       color: var(--black);
     }
 
     .nav-links a.nav-order-pill {
-      background: var(--yellow);
-      color: var(--black);
-      padding: 8px 16px;
-      margin-left: 8px;
-      font-weight: 600;
+      background: var(--black);
+      color: var(--yellow);
+      border: 2px solid var(--black);
+      padding: 6px 14px;
+      margin-left: 4px;
+      font-weight: 800;
     }
 
     .nav-links a.nav-order-pill:hover {
-      background: var(--yellow-hover);
+      background: #262626;
+      color: var(--yellow);
+      transform: translateY(-1px);
     }
 
     .header-actions {
@@ -278,39 +304,46 @@
       flex-shrink: 0;
     }
 
-    /* Бургер-меню */
+    .header-order-btn {
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 14px;
+    }
+
+    /* Кнопка бургер-меню (три линии) */
     .burger-btn {
       display: none;
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      border: 1px solid var(--border-color);
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      border: 2.5px solid var(--black);
       background: var(--white);
       color: var(--black);
+      box-shadow: 2px 2px 0 var(--black);
       cursor: pointer;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 4.5px;
       padding: 0;
-      transition: background 0.15s;
+      transition: transform 0.15s, background 0.15s;
     }
 
     .burger-btn:hover {
-      background: var(--bg-light);
+      background: var(--yellow-soft);
     }
 
     .burger-btn span {
       display: block;
-      width: 19px;
-      height: 2px;
+      width: 20px;
+      height: 2.8px;
       background: var(--black);
-      border-radius: 2px;
+      border-radius: 3px;
       transition: transform 0.2s, opacity 0.2s;
     }
 
     .burger-btn.open span:nth-child(1) {
-      transform: translateY(6.5px) rotate(45deg);
+      transform: translateY(7.3px) rotate(45deg);
     }
 
     .burger-btn.open span:nth-child(2) {
@@ -318,15 +351,16 @@
     }
 
     .burger-btn.open span:nth-child(3) {
-      transform: translateY(-6.5px) rotate(-45deg);
+      transform: translateY(-7.3px) rotate(-45deg);
     }
 
+    /* Выпадающее мобильное меню под жёлтой шапкой */
     .mobile-drawer {
       display: none;
       background: var(--white);
-      border-top: 1px solid var(--border-color);
+      border-top: 2.5px solid var(--black);
       padding: 14px 20px 18px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
     }
 
     .mobile-drawer.open {
@@ -336,7 +370,7 @@
     .mobile-drawer-links {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
     .mobile-drawer-links a {
@@ -346,11 +380,16 @@
       text-decoration: none;
       color: var(--black);
       background: var(--bg-light);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
+      border: 2px solid var(--black);
+      border-radius: 12px;
       padding: 10px 14px;
-      font-weight: 500;
+      font-weight: 700;
       font-size: 14px;
+      box-shadow: 2px 2px 0 var(--black);
+    }
+
+    .mobile-drawer-links a:active {
+      background: var(--yellow-soft);
     }
 
     .mobile-drawer-delivery {
@@ -360,6 +399,7 @@
       margin-top: 12px;
     }
 
+
     .ymaps-pin-icon {
       display: inline-flex;
       align-items: center;
@@ -368,48 +408,44 @@
       vertical-align: middle;
     }
 
-    /* Кнопки — аккуратные, классические */
+    /* Кнопки */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 11px 20px;
-      font-family: 'Inter', sans-serif;
-      font-size: 14px;
-      font-weight: 600;
+      padding: 12px 22px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
       text-decoration: none;
-      border: 1px solid transparent;
+      border: var(--border);
       border-radius: 12px;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, transform 0.15s;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+      box-shadow: var(--shadow-sm);
       white-space: nowrap;
     }
 
     .btn:hover {
-      transform: translateY(-1px);
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 var(--black);
     }
 
     .btn:active {
-      transform: translateY(0);
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--black);
     }
 
     .btn-black {
       background: var(--black);
-      color: var(--white);
-    }
-
-    .btn-black:hover {
-      background: #27272A;
+      color: var(--yellow);
     }
 
     .btn-yellow {
       background: var(--yellow);
       color: var(--black);
-    }
-
-    .btn-yellow:hover {
-      background: var(--yellow-hover);
     }
 
     .btn-green {
@@ -424,13 +460,9 @@
     .btn-white {
       background: var(--white);
       color: var(--black);
-      border-color: var(--border-strong);
     }
 
-    .btn-white:hover {
-      background: var(--bg-light);
-    }
-
+    /* Фирменные кнопки мессенджеров */
     .btn-tg {
       background: var(--tg-blue);
       color: var(--white);
@@ -450,30 +482,29 @@
     }
 
     .btn-max {
-      background: var(--max-purple);
+      background: linear-gradient(135deg, #2563EB 0%, var(--max-purple) 100%);
       color: var(--white);
     }
 
     .btn-max:hover {
-      background: var(--max-purple-hover);
+      background: linear-gradient(135deg, #1D4ED8 0%, var(--max-purple-hover) 100%);
     }
 
     .btn-sm {
       padding: 8px 14px;
-      font-size: 13px;
-      border-radius: 10px;
+      font-size: 14px;
     }
 
-    /* Hero — спокойный, лёгкий, минималистичный */
+    /* Hero */
     .hero {
-      background: linear-gradient(180deg, var(--bg-light) 0%, var(--white) 100%);
-      border-bottom: 1px solid var(--border-color);
-      padding: 52px 0 56px;
+      background: linear-gradient(180deg, var(--yellow-soft) 0%, var(--white) 100%);
+      border-bottom: var(--border);
+      padding: 48px 0 56px;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
+      grid-template-columns: 1.2fr 0.8fr;
       align-items: center;
       gap: 44px;
     }
@@ -482,112 +513,118 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--yellow-soft) !important;
-      color: #78350F !important;
-      border: 1px solid #FDE68A;
+      background: var(--white);
+      color: var(--black);
+      border: 2.5px solid var(--black);
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      margin-bottom: 18px;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
     }
 
     .hero h1 {
-      font-size: clamp(32px, 4.4vw, 52px);
-      font-weight: 800;
-      line-height: 1.12;
+      font-size: clamp(34px, 5vw, 62px);
+      line-height: 1.06;
       margin-bottom: 16px;
       color: var(--black);
     }
 
     .hero h1 span {
+      display: inline-block;
       background: var(--yellow);
       color: var(--black);
-      padding: 0 10px;
-      border-radius: 10px;
+      border: 3px solid var(--black);
+      padding: 1px 12px;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 var(--black);
     }
 
     .hero p {
       font-size: 16px;
-      font-weight: 400;
-      max-width: 580px;
+      font-weight: 500;
+      max-width: 590px;
       margin-bottom: 24px;
-      color: var(--gray);
-      line-height: 1.6;
+      color: #2B2B2B;
     }
 
     .hero-cta-group {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     .hero-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      max-width: 580px;
+      max-width: 600px;
     }
 
     .stat-box {
       background: var(--white);
-      border: 1px solid var(--border-color);
+      border: var(--border);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 12px 14px;
       box-shadow: var(--shadow-sm);
     }
 
     .stat-num {
-      font-size: 20px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 24px;
       font-weight: 700;
-      line-height: 1.2;
-      color: var(--black);
+      line-height: 1.1;
     }
 
     .stat-label {
       font-size: 12px;
-      font-weight: 400;
+      font-weight: 600;
       color: var(--gray);
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
     .hero-mascot-card {
       background: var(--white);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      padding: 28px 24px;
-      box-shadow: var(--shadow);
+      border: var(--border);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: 10px 10px 0 var(--yellow), 10px 10px 0 3px var(--black);
       text-align: center;
       position: relative;
     }
 
     .mascot-sticker {
-      display: inline-block;
-      position: static;
-      background: var(--yellow-soft);
-      color: #78350F;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 12px;
+      position: absolute;
+      top: -15px;
+      right: -10px;
+      background: var(--yellow);
+      color: var(--black);
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 6px 14px;
       border-radius: 999px;
-      border: 1px solid #FDE68A;
-      margin-bottom: 14px;
-      transform: none;
+      border: 3px solid var(--black);
+      box-shadow: var(--shadow-sm);
+      transform: rotate(5deg);
+      z-index: 3;
     }
 
     .mascot-img-box {
-      width: 190px;
-      height: 190px;
+      width: 230px;
+      height: 230px;
       aspect-ratio: 1 / 1;
-      margin: 0 auto 16px;
-      background: var(--bg-light);
-      border: 1px solid var(--border-color);
-      border-radius: 18px;
+      margin: 0 auto 14px;
+      background: var(--white);
+      border: 2.5px solid #EFEFEF;
+      border-radius: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 12px;
+      padding: 10px;
       overflow: hidden;
     }
 
@@ -597,14 +634,9 @@
       object-fit: contain;
     }
 
-    .hero-mascot-card h3 {
-      font-size: 20px !important;
-      font-weight: 700;
-    }
-
     /* Секции */
     section {
-      padding: 56px 0;
+      padding: 60px 0;
     }
 
     .section-header {
@@ -619,29 +651,29 @@
 
     .section-tag {
       display: inline-block;
-      background: var(--bg-light) !important;
-      color: var(--gray) !important;
-      border: 1px solid var(--border-color);
+      background: var(--yellow);
+      border: 2px solid var(--black);
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 6px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 8px;
     }
 
     .section-title {
-      font-size: clamp(26px, 3.4vw, 36px);
-      font-weight: 800;
-      line-height: 1.15;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.06;
     }
 
     /* Фильтры и поиск */
     .menu-controls {
       background: var(--bg-light);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 20px;
+      border: var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -658,28 +690,25 @@
 
     .filter-btn {
       background: var(--white);
-      border: 1px solid var(--border-color);
+      border: 2px solid var(--black);
       border-radius: 999px;
-      padding: 8px 15px;
-      font-family: 'Inter', sans-serif;
-      font-size: 13px;
-      font-weight: 500;
-      color: #374151;
+      padding: 7px 14px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.15s;
       white-space: nowrap;
     }
 
     .filter-btn:hover {
-      border-color: var(--border-strong);
-      color: var(--black);
+      background: var(--yellow-soft);
     }
 
     .filter-btn.active {
-      background: var(--black);
-      border-color: var(--black);
-      color: var(--white);
-      font-weight: 600;
+      background: var(--yellow);
+      color: var(--black);
+      box-shadow: 2px 2px 0 var(--black);
     }
 
     .search-box {
@@ -692,19 +721,17 @@
     .search-box input {
       width: 100%;
       padding: 10px 14px 10px 38px;
-      border: 1px solid var(--border-strong);
+      border: 2px solid var(--black);
       border-radius: 12px;
-      font-family: 'Inter', sans-serif;
-      font-size: 13.5px;
-      font-weight: 400;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
       background: var(--white);
-      color: var(--black);
     }
 
     .search-box input:focus {
       outline: none;
-      border-color: var(--black);
-      box-shadow: 0 0 0 3px rgba(255, 210, 0, 0.35);
+      box-shadow: 0 0 0 3px var(--yellow);
     }
 
     .search-icon {
@@ -712,30 +739,21 @@
       left: 13px;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 14px;
-      opacity: 0.65;
+      font-size: 15px;
     }
 
     /* Прайс топпингов */
     .toppings-strip {
-      background: var(--bg-light);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 14px 18px;
-      margin-bottom: 26px;
+      background: var(--yellow-soft);
+      border: var(--border);
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
-    }
-
-    .toppings-strip strong {
-      font-family: 'Inter', sans-serif !important;
-      font-size: 13.5px !important;
-      font-weight: 600;
-      text-transform: none !important;
-      color: var(--black);
     }
 
     .toppings-list {
@@ -746,48 +764,46 @@
 
     .topping-badge {
       background: var(--white);
-      border: 1px solid var(--border-color);
+      border: 2px solid var(--black);
       border-radius: 999px;
       padding: 4px 11px;
       font-size: 12px;
-      font-weight: 500;
-      color: #374151;
+      font-weight: 700;
       white-space: nowrap;
     }
 
-    /* Сетка меню — минималистичные карточки */
+    /* Сетка меню */
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
+      gap: 22px;
     }
 
     .menu-card {
       background: var(--white);
-      border: 1px solid var(--border-color);
-      border-radius: 18px;
-      padding: 14px;
-      box-shadow: var(--shadow-sm);
+      border: var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
-      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      transition: transform 0.2s;
     }
 
     .menu-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow);
-      border-color: var(--border-strong);
+      transform: translateY(-4px);
     }
 
+    /* Строгий формат фото 1:1 */
     .card-visual {
       position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
       background: var(--bg-light);
-      border: 1px solid #F0F0F2;
-      border-radius: 12px;
+      border: 2.5px solid var(--black);
+      border-radius: 14px;
       margin-bottom: 12px;
       overflow: hidden;
       cursor: pointer;
@@ -798,7 +814,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.3s ease;
+      transition: transform 0.25s ease;
     }
 
     .card-visual:hover img.dish-photo {
@@ -814,116 +830,125 @@
       justify-content: center;
       padding: 12px;
       text-align: center;
-      background: var(--bg-light);
+      background: repeating-linear-gradient(
+        -45deg,
+        #FAFAFA,
+        #FAFAFA 10px,
+        #F2F2F2 10px,
+        #F2F2F2 20px
+      );
       color: var(--gray);
-      font-size: 12px;
-      font-weight: 500;
+      font-size: 11px;
+      font-weight: 600;
     }
 
-    /* Аккуратный современный ценник-пилюля в углу фото */
+    .photo-placeholder strong {
+      display: block;
+      color: var(--black);
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    /* Ценник в углу */
     .price-burst {
       position: absolute;
-      top: 10px;
-      right: 10px;
-      min-width: auto;
-      height: auto;
-      padding: 5px 10px;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(4px);
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      border-radius: 10px;
-      display: inline-flex;
-      flex-direction: row;
-      align-items: baseline;
-      gap: 5px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-      transform: none;
+      top: 8px;
+      right: 8px;
+      min-width: 68px;
+      height: 68px;
+      padding: 0 6px;
+      background: var(--yellow);
+      border: 2.5px solid var(--black);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 2px 2px 0 var(--black);
+      transform: rotate(5deg);
       z-index: 2;
       white-space: nowrap;
     }
 
     .price-burst.tbd {
-      padding: 5px 9px;
-      transform: none;
+      border-radius: 12px;
+      height: auto;
+      padding: 6px 9px;
+      transform: rotate(3deg);
     }
 
     .price-burst .price {
-      font-size: 14.5px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 18px;
       font-weight: 700;
-      line-height: 1.1;
+      line-height: 1.05;
       color: var(--black);
+      white-space: nowrap;
     }
 
     .price-burst.tbd .price {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--gray);
-      text-transform: none;
+      font-size: 11px;
+      text-transform: uppercase;
     }
 
     .price-burst .weight {
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--gray);
-      margin-top: 0;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #222;
+      margin-top: 2px;
+      white-space: nowrap;
     }
 
     .card-badges {
       position: absolute;
       bottom: 8px;
-      left: 8px;
-      right: auto;
+      right: 8px;
       display: flex;
-      flex-direction: row;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 4px;
       z-index: 2;
     }
 
     .badge-pill {
+      font-family: 'Oswald', sans-serif;
       font-size: 10.5px;
-      font-weight: 600;
-      padding: 3px 8px;
+      font-weight: 700;
+      padding: 2px 7px;
       border-radius: 999px;
-      border: 1px solid rgba(0, 0, 0, 0.08);
+      border: 1.5px solid var(--black);
+      text-align: center;
       white-space: nowrap;
     }
 
     .badge-orig {
-      background: rgba(255, 255, 255, 0.94);
+      background: var(--yellow);
       color: var(--black);
     }
 
     .badge-spicy {
-      background: #FEF2F2;
-      color: var(--red);
-      border-color: #FECACA;
+      background: var(--red);
+      color: var(--white);
     }
 
     .badge-top {
-      background: rgba(255, 255, 255, 0.94);
+      background: var(--white);
       color: var(--black);
     }
 
     .card-title {
-      font-size: 16.5px;
-      font-weight: 700;
-      line-height: 1.25;
+      font-size: 19px;
+      line-height: 1.15;
       margin-bottom: 6px;
       color: var(--black);
       overflow-wrap: break-word;
+      word-wrap: break-word;
     }
 
     .card-desc {
       font-size: 13px;
       color: var(--gray);
       margin-bottom: 10px;
-      line-height: 1.45;
-    }
-
-    .card-desc strong {
-      font-weight: 600;
-      color: #4B5563;
+      line-height: 1.4;
     }
 
     .option-selector {
@@ -931,10 +956,11 @@
     }
 
     .option-label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--gray);
-      margin-bottom: 5px;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--black);
+      margin-bottom: 4px;
       display: block;
     }
 
@@ -945,87 +971,79 @@
     }
 
     .option-chip {
-      font-size: 11.5px;
-      font-weight: 500;
-      padding: 4px 9px;
-      border: 1px solid var(--border-color);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border: 1.5px solid var(--black);
       border-radius: 999px;
-      background: var(--bg-light);
-      color: #374151;
+      background: var(--white);
       cursor: pointer;
     }
 
     .option-chip.selected {
       background: var(--yellow);
-      border-color: var(--yellow);
-      color: var(--black);
-      font-weight: 600;
+      font-weight: 800;
     }
 
     .card-details-wrap {
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .card-footer {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding-top: 10px;
-      margin-top: 4px;
-      border-top: 1px solid var(--border-color);
+      gap: 10px;
+      padding-top: 12px;
+      margin-top: 2px;
+      border-top: 2px dashed #D4D4D4;
     }
 
     .btn-details {
       width: 100%;
-      background: var(--bg-light);
-      color: #374151;
-      border: 1px solid var(--border-color);
+      background: var(--white);
+      color: var(--black);
+      border: 2px solid var(--black);
       border-radius: 10px;
       padding: 8px 10px;
-      font-family: 'Inter', sans-serif;
-      font-size: 12.5px;
-      font-weight: 500;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
-      transition: background 0.15s, border-color 0.15s;
+      transition: background 0.15s;
     }
 
     .btn-details:hover {
-      background: #EFEFF1;
-      border-color: var(--border-strong);
-      color: var(--black);
+      background: var(--yellow-soft);
     }
 
     .order-links-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 10px;
     }
 
     .mini-link {
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 800;
       text-decoration: none;
       text-align: center;
-      padding: 9px 8px;
-      min-height: 36px;
+      padding: 10px 8px;
+      min-height: 40px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 5px;
       border-radius: 10px;
-      border: 1px solid transparent;
+      border: 2px solid var(--black);
       color: var(--black);
       background: var(--yellow);
-      transition: background 0.15s;
+      box-shadow: 2px 2px 0 var(--black);
+      transition: transform 0.15s;
       white-space: nowrap;
-    }
-
-    .mini-link:hover {
-      background: var(--yellow-hover);
     }
 
     .mini-link.dc {
@@ -1033,21 +1051,21 @@
       color: var(--white);
     }
 
-    .mini-link.dc:hover {
-      background: var(--dc-green-hover);
+    .mini-link:hover {
+      transform: translateY(-1px);
     }
 
     /* Подборщик */
     .quiz-section {
       background: var(--bg-light);
-      border-top: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
+      border-top: var(--border);
+      border-bottom: var(--border);
     }
 
     .quiz-box {
       background: var(--white);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
+      border: var(--border);
+      border-radius: 22px;
       padding: 32px;
       box-shadow: var(--shadow);
       display: grid;
@@ -1064,38 +1082,36 @@
     }
 
     .mood-btn {
-      background: var(--bg-light);
+      background: var(--white);
       color: var(--black);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
+      border: 2.5px solid var(--black);
+      border-radius: 14px;
       padding: 12px 14px;
       text-align: left;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Montserrat', sans-serif;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.15s;
     }
 
     .mood-btn:hover {
-      border-color: var(--border-strong);
-      background: var(--white);
+      background: var(--yellow-soft);
     }
 
     .mood-btn.active {
-      background: var(--yellow-soft);
-      border-color: var(--yellow);
+      background: var(--yellow);
       color: var(--black);
-      font-weight: 600;
-      box-shadow: 0 0 0 1px var(--yellow);
+      box-shadow: var(--shadow-sm);
     }
 
     .quiz-result-card {
-      background: var(--bg-light);
+      background: linear-gradient(180deg, #FFFDF0 0%, var(--yellow-soft) 100%);
       color: var(--black);
-      border: 1px solid var(--border-color);
-      border-radius: 18px;
+      border: var(--border);
+      border-radius: 20px;
       padding: 24px;
+      box-shadow: 6px 6px 0 var(--yellow), 6px 6px 0 3px var(--black);
     }
 
     .quiz-result-top {
@@ -1105,36 +1121,38 @@
       gap: 10px;
       margin-bottom: 12px;
       flex-wrap: wrap;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 10px;
+      border-bottom: 2px dashed rgba(20, 20, 20, 0.2);
     }
 
     .quiz-price-pill {
-      background: var(--white);
-      border: 1px solid var(--border-color);
+      background: var(--yellow);
+      border: 2px solid var(--black);
       border-radius: 999px;
       padding: 4px 12px;
-      font-size: 14px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 18px;
       font-weight: 700;
       white-space: nowrap;
+      box-shadow: 2px 2px 0 var(--black);
     }
 
     .quiz-reason-box {
       background: var(--white);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin: 12px 0 16px;
+      border: 2px solid var(--black);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 10px 0 14px;
       text-align: left;
     }
 
     /* Блок доставки */
     .delivery-banner {
       background: var(--white);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
+      border: var(--border);
+      border-radius: 22px;
       padding: 36px;
-      box-shadow: var(--shadow);
+      box-shadow: 8px 8px 0 var(--yellow), 8px 8px 0 3px var(--black);
       display: grid;
       grid-template-columns: 1.3fr 0.7fr;
       gap: 28px;
@@ -1149,27 +1167,29 @@
     }
 
     .deliv-pill {
-      background: var(--bg-light);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
+      background: var(--yellow-soft);
+      border: 2px solid var(--black);
+      border-radius: 14px;
       padding: 10px 12px;
-      font-weight: 500;
+      font-weight: 700;
       font-size: 13px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
+      box-shadow: var(--shadow-sm);
     }
 
     .deliv-icon-badge {
       width: 32px;
       height: 32px;
-      border-radius: 8px;
-      background: var(--yellow-soft);
-      border: 1px solid #FDE68A;
+      border-radius: 9px;
+      background: var(--yellow);
+      border: 2px solid var(--black);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      color: var(--black);
     }
 
     .delivery-actions {
@@ -1178,12 +1198,13 @@
       gap: 10px;
     }
 
-    /* Блок соцсетей */
+    /* Спокойный блок соцсетей на странице */
     .news-sign-strip {
       background: var(--bg-light);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 20px 24px;
+      border: 2.5px solid var(--black);
+      border-radius: 18px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1203,33 +1224,33 @@
     .locations-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 20px;
+      gap: 24px;
     }
 
     .location-card {
       background: var(--white);
-      border: 1px solid var(--border-color);
-      border-radius: 18px;
+      border: var(--border);
+      border-radius: 20px;
       padding: 26px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow);
     }
 
     .location-status {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--bg-light);
-      color: var(--gray);
-      border: 1px solid var(--border-color);
-      padding: 4px 12px;
+      background: var(--yellow-soft);
+      color: var(--black);
+      border: 2px solid var(--black);
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 800;
       margin-bottom: 12px;
     }
 
     .location-card h3 {
-      font-size: 22px;
+      font-size: 28px;
       margin-bottom: 6px;
     }
 
@@ -1240,7 +1261,6 @@
       flex-direction: column;
       gap: 8px;
       font-size: 14px;
-      color: #374151;
     }
 
     /* Подвал */
@@ -1248,7 +1268,7 @@
       background: var(--bg-light);
       color: var(--black);
       padding: 44px 0 28px;
-      border-top: 1px solid var(--border-color);
+      border-top: var(--border);
     }
 
     .footer-grid {
@@ -1256,13 +1276,7 @@
       grid-template-columns: 1.2fr 1fr 1.1fr;
       gap: 28px;
       padding-bottom: 28px;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    footer h4 {
-      font-family: 'Inter', sans-serif !important;
-      font-size: 15px !important;
-      font-weight: 700;
+      border-bottom: 2px solid #E5E5E5;
     }
 
     .footer-bottom {
@@ -1275,12 +1289,11 @@
       color: var(--gray);
     }
 
-    /* Модальное окно */
+    /* Модальное окно просмотра фото (1:1) и описания */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(17, 24, 39, 0.55);
-      backdrop-filter: blur(3px);
+      background: rgba(20, 20, 20, 0.65);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1294,12 +1307,12 @@
 
     .modal-card {
       background: var(--white);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      max-width: 460px;
+      border: var(--border);
+      border-radius: 22px;
+      max-width: 480px;
       width: 100%;
-      padding: 24px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.16);
+      padding: 22px;
+      box-shadow: 8px 8px 0 var(--yellow), 8px 8px 0 3px var(--black);
       position: relative;
       max-height: 92vh;
       overflow-y: auto;
@@ -1307,26 +1320,27 @@
 
     .modal-close {
       position: absolute;
-      top: 14px;
-      right: 14px;
-      width: 34px;
-      height: 34px;
+      top: 12px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      border: 1px solid var(--border-color);
-      background: var(--bg-light);
+      border: 2.5px solid var(--black);
+      background: var(--yellow);
       color: var(--black);
-      font-size: 18px;
-      font-weight: 600;
+      font-size: 20px;
+      font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: var(--shadow-sm);
       z-index: 50;
-      transition: background 0.15s;
+      transition: transform 0.15s;
     }
 
     .modal-close:hover {
-      background: #E5E7EB;
+      transform: scale(1.08);
     }
 
     .modal-photo-square {
@@ -1335,10 +1349,10 @@
       width: 100%;
       max-width: 320px;
       aspect-ratio: 1 / 1;
-      margin: 6px auto 16px;
+      margin: 8px auto 14px;
       background: var(--bg-light);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
+      border: 2.5px solid var(--black);
+      border-radius: 18px;
       overflow: hidden;
     }
 
@@ -1349,17 +1363,19 @@
       display: block;
     }
 
+
+
     /* Система лояльности */
     .loyalty-section {
       padding: 40px 0 60px;
     }
 
     .loyalty-banner {
-      background: var(--white);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
+      background: linear-gradient(135deg, var(--yellow-soft) 0%, #FFFFFF 100%);
+      border: var(--border);
+      border-radius: 24px;
       padding: 36px;
-      box-shadow: var(--shadow);
+      box-shadow: 8px 8px 0 var(--yellow), 8px 8px 0 3px var(--black);
       position: relative;
     }
 
@@ -1378,15 +1394,17 @@
     }
 
     .loyalty-perk-card {
-      background: var(--bg-light);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
+      background: var(--white);
+      border: 2.5px solid var(--black);
+      border-radius: 16px;
       padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
     }
 
     .loyalty-perk-title {
-      font-size: 15px;
-      font-weight: 700;
+      font-family: 'Oswald', sans-serif;
+      font-size: 18px;
+      text-transform: uppercase;
       margin-bottom: 4px;
       display: flex;
       align-items: center;
@@ -1395,35 +1413,42 @@
 
     .loyalty-perk-text {
       font-size: 13px;
-      color: var(--gray);
-      line-height: 1.45;
+      color: #2B2B2B;
+      line-height: 1.4;
     }
 
     .loyalty-card-widget {
       background: var(--black);
       color: var(--white);
-      border-radius: 18px;
+      border: 3px solid var(--black);
+      border-radius: 22px;
       padding: 24px;
       text-align: center;
+      box-shadow: 6px 6px 0 var(--yellow), 6px 6px 0 3px var(--black);
+      position: relative;
     }
 
     .loyalty-card-badge {
       display: inline-block;
-      background: rgba(255, 210, 0, 0.16);
-      color: var(--yellow);
-      font-size: 12px;
-      font-weight: 600;
+      background: var(--yellow);
+      color: var(--black);
+      font-family: 'Oswald', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
       padding: 4px 12px;
       border-radius: 999px;
+      border: 2px solid var(--black);
       margin-bottom: 14px;
+      text-transform: uppercase;
     }
 
     .qr-box {
       background: var(--white);
-      border-radius: 14px;
-      padding: 12px;
-      width: 196px;
-      height: 196px;
+      border: 3px solid var(--yellow);
+      border-radius: 18px;
+      padding: 14px;
+      width: 210px;
+      height: 210px;
       margin: 0 auto 16px;
       display: flex;
       align-items: center;
@@ -1443,7 +1468,59 @@
       gap: 10px;
     }
 
-    /* Преимущества и FAQ */
+    @media (max-width: 900px) {
+      .loyalty-section {
+        padding: 20px 0 36px;
+      }
+      .loyalty-banner {
+        padding: 16px 12px;
+        border-radius: 18px;
+        box-shadow: 4px 4px 0 var(--yellow), 4px 4px 0 2px var(--black);
+        margin-right: 4px;
+        text-align: center;
+        overflow: hidden;
+      }
+      .loyalty-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+      }
+      .loyalty-grid > div {
+        min-width: 0;
+        width: 100%;
+      }
+      .loyalty-perks-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 9px;
+        text-align: center;
+      }
+      .loyalty-perk-card {
+        padding: 12px 10px;
+        box-shadow: 2.5px 2.5px 0 var(--black);
+        margin-right: 3px;
+        min-width: 0;
+      }
+      .loyalty-perk-title {
+        justify-content: center;
+        font-size: 16px;
+      }
+      .loyalty-perk-text {
+        font-size: 12px;
+        overflow-wrap: break-word;
+      }
+      .loyalty-card-widget {
+        padding: 18px 12px;
+        border-radius: 18px;
+        box-shadow: 4px 4px 0 var(--yellow), 4px 4px 0 2px var(--black);
+        margin-right: 4px;
+        min-width: 0;
+      }
+      .qr-box {
+        width: 170px;
+        height: 170px;
+      }
+    }
+
+    /* Преимущества и FAQ для насыщенности страницы */
     .features-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -1452,34 +1529,35 @@
 
     .feature-card {
       background: var(--white);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 22px 18px;
+      border: var(--border);
+      border-radius: 18px;
+      padding: 20px 18px;
       box-shadow: var(--shadow-sm);
     }
 
     .feature-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: var(--yellow-soft);
-      border: 1px solid #FDE68A;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--yellow);
+      border: 2px solid var(--black);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 22px;
       margin-bottom: 12px;
+      box-shadow: 2px 2px 0 var(--black);
     }
 
     .feature-card h3 {
-      font-size: 17px;
+      font-size: 20px;
       margin-bottom: 6px;
     }
 
     .feature-card p {
       font-size: 13px;
       color: var(--gray);
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
     .faq-list {
@@ -1490,14 +1568,16 @@
 
     .faq-item {
       background: var(--white);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
+      border: 2.5px solid var(--black);
+      border-radius: 16px;
       padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
     }
 
     .faq-item summary {
-      font-size: 15px;
-      font-weight: 600;
+      font-family: 'Oswald', sans-serif;
+      font-size: 18px;
+      text-transform: uppercase;
       cursor: pointer;
       list-style: none;
       display: flex;
@@ -1515,14 +1595,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
-      background: var(--bg-light);
-      border: 1px solid var(--border-color);
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--gray);
+      background: var(--yellow);
+      border: 2px solid var(--black);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
       flex-shrink: 0;
     }
 
@@ -1533,16 +1613,24 @@
     .faq-item p {
       margin-top: 10px;
       padding-top: 10px;
-      border-top: 1px solid var(--border-color);
+      border-top: 1.5px dashed #E0E0E0;
       font-size: 13.5px;
       color: var(--gray);
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
     @media (max-width: 1180px) and (min-width: 901px) {
+      .nav-links {
+        gap: 2px;
+        padding: 3px 4px;
+      }
       .nav-links a {
-        font-size: 12.5px;
-        padding: 7px 10px;
+        font-size: 11px;
+        padding: 6px 8px;
+      }
+      .nav-links a.nav-order-pill {
+        padding: 5px 10px;
+        margin-left: 2px;
       }
     }
 
@@ -1556,48 +1644,63 @@
       }
     }
 
+    /* Компактная и аккуратная адаптация под планшеты и телефоны */
     @media (max-width: 900px) {
       .container {
-        padding: 0 14px;
+        padding: 0 12px;
         max-width: 100%;
       }
 
       .marquee-bar {
-        padding: 6px 10px;
+        padding: 6px 0;
         font-size: 11.5px;
+        border-bottom-width: 2px;
       }
 
       .top-locations-bar {
         padding: 8px 0;
+        border-bottom-width: 2px;
       }
 
       .locations-bar-inner {
         flex-direction: column;
         align-items: center;
         text-align: center;
-        gap: 6px;
+        gap: 7px;
       }
 
       .locations-label {
         font-size: 12px;
+        width: 100%;
+        text-align: center;
       }
 
       .locations-pills {
-        gap: 8px;
+        gap: 12px;
         width: 100%;
         justify-content: center;
       }
 
       .location-online-pill {
-        padding: 5px 10px;
-        font-size: 11.5px;
+        padding: 5px 9px;
+        font-size: 11px;
+        gap: 5px;
+        border-width: 2px;
+        box-shadow: 2px 2px 0 var(--black);
         flex: 1 1 100%;
         max-width: 100%;
         justify-content: space-between;
       }
 
       .location-hours-badge {
-        font-size: 10.5px;
+        font-size: 9.5px;
+        padding: 1px 6px;
+      }
+
+      /* Компактная жёлтая шапка: аккуратные отступы, логотип и три полоски собраны ровно */
+      header {
+        border-bottom-width: 2.5px;
+        width: 100%;
       }
 
       header .container {
@@ -1607,58 +1710,82 @@
       .header-inner {
         padding: 17px 6px;
         min-height: 74px;
-        justify-content: space-between;
         gap: 14px;
+        justify-content: space-between;
         width: 100%;
       }
 
       .brand {
-        gap: 10px;
+        gap: 8px;
         flex: 1 1 auto;
         min-width: 0;
+        overflow: hidden;
       }
 
-      .header-actions {
-        margin-left: 0;
-        flex-shrink: 0;
+      .brand > div:last-child {
+        min-width: 0;
       }
 
       .brand-logo-wrap {
         width: 42px;
         height: 42px;
         border-radius: 11px;
+        border-width: 2px;
+        padding: 3px;
+        box-shadow: 2px 2px 0 var(--black);
       }
 
       .brand-title {
         font-size: 24px;
+        -webkit-text-stroke: 1.5px var(--black);
+        text-shadow: 2px 2px 0 var(--black);
       }
 
       .brand-sub {
-        font-size: 9.5px;
-        text-transform: uppercase;
-        letter-spacing: 0.03em;
-      }
-
-      .burger-btn {
-        width: 42px;
-        height: 42px;
-        border-radius: 11px;
+        font-size: 9px;
+        letter-spacing: 0.02em;
       }
 
       .nav-links {
         display: none;
       }
 
-      .burger-btn {
-        display: inline-flex;
+      .header-actions {
+        gap: 0;
+        flex-shrink: 0;
       }
 
+      .header-order-btn {
+        display: none !important;
+      }
+
+      .burger-btn {
+        display: inline-flex;
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+        border-width: 2px;
+      }
+
+      .mobile-drawer {
+        padding: 12px 14px 16px;
+      }
+
+      .mobile-drawer-links a {
+        justify-content: center;
+        gap: 8px;
+        font-size: 13px;
+        padding: 9px 12px;
+      }
+
+      /* Компактные секции на телефоне + выравнивание по центру */
       section {
-        padding: 32px 0;
+        padding: 28px 0;
       }
 
       .hero {
-        padding: 20px 0 32px;
+        padding: 20px 0 26px;
+        border-bottom-width: 2.5px;
         text-align: center;
       }
 
@@ -1666,198 +1793,499 @@
       .quiz-box,
       .delivery-banner,
       .locations-grid,
-      .footer-grid,
-      .loyalty-grid {
+      .footer-grid {
         grid-template-columns: minmax(0, 1fr);
-        gap: 18px;
+        gap: 16px;
+      }
+
+      .hero-grid > div,
+      .quiz-box > div,
+      .delivery-banner > div,
+      .locations-grid > div,
+      .footer-grid > div {
+        min-width: 0;
+      }
+
+      .quiz-box,
+      .delivery-banner,
+      .location-card,
+      .hero-mascot-card,
+      .news-sign-strip {
+        margin-right: 4px;
+      }
+
+      .hero-badge {
+        font-size: 10.5px;
+        padding: 5px 12px;
+        margin-bottom: 10px;
+        border-width: 2px;
+        background: var(--yellow);
       }
 
       .hero h1 {
-        font-size: 32px;
-        line-height: 1.15;
-        max-width: 100%;
-        margin-left: auto;
-        margin-right: auto;
+        font-size: 27px;
+        line-height: 1.24;
+        margin-bottom: 12px;
+        text-align: center;
+      }
+
+      .hero h1 span {
+        border-width: 2px;
+        padding: 1px 8px;
+        margin: 2px 0;
+        border-radius: 10px;
+        box-shadow: 3px 3px 0 var(--black);
       }
 
       .hero p {
-        font-size: 14.5px;
-        line-height: 1.55;
-        max-width: 100%;
-        margin: 0 auto 20px;
+        font-size: 13px;
+        margin: 0 auto 14px;
+        line-height: 1.45;
+        text-align: center;
       }
 
       .hero-cta-group {
+        gap: 8px;
+        margin-bottom: 14px;
         justify-content: center;
-        margin-bottom: 20px;
       }
 
       .hero-cta-group .btn {
+        padding: 10px 14px;
+        font-size: 13px;
         width: 100%;
-        padding: 12px 16px;
       }
 
       .hero-stats {
         grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
+        gap: 6px;
         max-width: 100%;
       }
 
       .stat-box {
-        padding: 10px 8px;
+        padding: 8px 6px;
+        border-width: 2px;
+        border-radius: 11px;
+        box-shadow: 2px 2px 0 var(--black);
         text-align: center;
       }
 
       .stat-num {
-        font-size: 16px;
+        font-size: 15.5px;
       }
 
       .stat-label {
-        font-size: 10.5px;
+        font-size: 9.5px;
+        line-height: 1.2;
       }
 
       .hero-mascot-card {
-        padding: 18px 14px;
+        padding: 16px 14px;
+        border-radius: 18px;
+        box-shadow: 5px 5px 0 var(--yellow), 5px 5px 0 2px var(--black);
+        text-align: center;
+      }
+
+      .mascot-sticker {
+        font-size: 11px;
+        padding: 4px 10px;
+        top: -11px;
+        right: 8px;
       }
 
       .mascot-img-box {
         width: 130px;
         height: 130px;
+        margin-bottom: 10px;
+        border-radius: 14px;
+      }
+
+      .hero-mascot-card h3 {
+        font-size: 19px !important;
+        text-align: center;
+      }
+
+      .hero-mascot-card p {
+        font-size: 12px !important;
+        text-align: center;
+      }
+
+      .section-header {
+        margin-bottom: 14px;
+        gap: 6px;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .section-tag {
+        font-size: 10px;
+        padding: 3px 10px;
+        margin-bottom: 5px;
       }
 
       .section-title {
-        font-size: 22px;
+        font-size: 23px;
+        text-align: center;
       }
 
+      .section-header p {
+        text-align: center;
+        font-size: 12px !important;
+      }
+
+      /* Компактные фильтры без долгого скролла: все категории видны сразу */
       .menu-controls {
-        padding: 10px;
-        gap: 8px;
+        padding: 8px;
+        border-radius: 14px;
+        gap: 7px;
+        margin-bottom: 10px;
+        box-shadow: 3px 3px 0 var(--black);
       }
 
       .filter-tabs {
-        gap: 6px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+        width: 100%;
       }
 
       .filter-btn {
-        padding: 6px 10px;
-        font-size: 11.5px;
+        padding: 5px 8px;
+        font-size: 10.5px;
+        border-width: 1.8px;
+      }
+
+      .search-box {
+        max-width: 100%;
+        width: 100%;
+        min-width: 0;
+      }
+
+      .search-box input {
+        padding: 8px 12px 8px 32px;
+        font-size: 12.5px;
       }
 
       .toppings-strip {
-        padding: 12px;
+        padding: 11px 12px;
+        border-radius: 14px;
+        margin-bottom: 14px;
+        gap: 8px;
         justify-content: center;
         text-align: center;
       }
 
-      .toppings-list {
-        justify-content: center;
+      .toppings-strip strong {
+        font-size: 13px !important;
       }
 
+      .toppings-list {
+        justify-content: center;
+        gap: 5px;
+      }
+
+      .topping-badge {
+        font-size: 10.5px;
+        padding: 3px 8px;
+      }
+
+      /* Компактная сетка карточек 2 в ряд на телефоне строго в пределах экрана */
       .menu-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        gap: 8px;
+        width: 100%;
+        max-width: 100%;
       }
 
       .menu-card {
-        padding: 10px;
-        border-radius: 14px;
+        padding: 9px;
+        border-radius: 13px;
+        border-width: 2px;
+        box-shadow: 2.5px 2.5px 0 var(--black);
+        text-align: center;
+        min-width: 0;
+        width: 100%;
+        overflow: hidden;
+      }
+
+      .card-visual {
+        border-width: 2px;
+        border-radius: 10px;
+        margin-bottom: 7px;
       }
 
       .price-burst {
-        top: 6px;
-        right: 6px;
-        padding: 3px 7px;
-        border-radius: 8px;
+        top: 5px;
+        right: 5px;
+        min-width: 48px;
+        height: 48px;
+        border-width: 2px;
+        padding: 0 3px;
       }
 
       .price-burst .price {
-        font-size: 12.5px;
+        font-size: 13px;
+      }
+
+      .price-burst.tbd {
+        padding: 3px 6px;
+      }
+
+      .price-burst.tbd .price {
+        font-size: 9px;
       }
 
       .price-burst .weight {
-        font-size: 9.5px;
+        font-size: 8.5px;
+        margin-top: 1px;
+      }
+
+      .card-badges {
+        bottom: 5px;
+        right: 5px;
+      }
+
+      .badge-pill {
+        font-size: 9px;
+        padding: 1px 5px;
       }
 
       .card-title {
         font-size: 14px;
+        margin-bottom: 3px;
       }
 
       .card-desc {
-        font-size: 11.5px;
+        font-size: 11px;
+        line-height: 1.3;
+        margin-bottom: 7px;
         display: -webkit-box;
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
         overflow: hidden;
       }
 
+      .option-chips {
+        justify-content: center;
+      }
+
+      .option-chip {
+        font-size: 9.5px;
+        padding: 2px 6px;
+      }
+
+      .card-details-wrap {
+        margin-bottom: 8px;
+      }
+
+      .card-footer {
+        padding-top: 10px;
+        gap: 9px;
+      }
+
+      .btn-details {
+        padding: 7px 8px;
+        font-size: 11px;
+        border-radius: 9px;
+      }
+
       .order-links-row {
         grid-template-columns: 1fr;
-        gap: 6px;
+        gap: 9px;
+      }
+
+      .mini-link {
+        padding: 9px 8px;
+        min-height: 38px;
+        font-size: 11.5px;
+        border-radius: 9px;
       }
 
       .quiz-box,
       .delivery-banner,
-      .location-card,
-      .loyalty-banner {
-        padding: 18px 14px;
+      .location-card {
+        padding: 16px 14px;
+        border-radius: 16px;
         text-align: center;
       }
 
-      .mood-grid,
-      .loyalty-perks-grid {
-        grid-template-columns: 1fr;
+      .quiz-box p {
+        text-align: center;
       }
 
-      .quiz-result-top,
+      .mood-grid {
+        grid-template-columns: 1fr;
+        gap: 7px;
+      }
+
+      .mood-btn {
+        padding: 9px 11px;
+        font-size: 12px;
+        text-align: center;
+      }
+
+      .quiz-result-card {
+        padding: 14px;
+        border-radius: 14px;
+        text-align: center;
+      }
+
+      .quiz-result-card > div:first-child {
+        justify-content: center !important;
+      }
+
       .quiz-result-card > div:last-child {
         justify-content: center !important;
       }
 
+      .delivery-banner p {
+        text-align: center;
+      }
+
       .deliv-pill {
+        padding: 8px 10px;
+        font-size: 11.5px;
         justify-content: center;
+        text-align: center;
+      }
+
+      .delivery-actions {
+        align-items: center;
+      }
+
+      .delivery-actions .btn {
+        width: 100%;
       }
 
       .news-sign-strip {
+        padding: 14px 12px;
+        border-radius: 14px;
+        margin-top: 14px;
         flex-direction: column;
+        align-items: center;
         text-align: center;
-        padding: 16px 14px;
+      }
+
+      .news-sign-strip h3 {
+        font-size: 18px !important;
+        text-align: center;
+      }
+
+      .news-sign-strip p {
+        text-align: center;
       }
 
       .news-sign-buttons {
         justify-content: center;
+        width: 100%;
       }
 
-      .location-card .btn-ymaps,
-      .delivery-actions .btn {
-        width: auto;
-      }
-
-      .features-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-      }
-
-      .faq-list {
-        grid-template-columns: 1fr;
-      }
-
-      .footer-grid > div {
+      .location-card {
         text-align: center;
+      }
+
+      .location-card h3 {
+        font-size: 21px;
+        text-align: center;
+      }
+
+      .location-card p {
+        text-align: center;
+      }
+
+      .location-info-list {
+        font-size: 12.5px;
+        margin: 10px 0 14px;
+        gap: 6px;
+        text-align: center;
+      }
+
+      .location-card .btn-ymaps {
+        width: 100%;
+        justify-content: center;
+      }
+
+      footer {
+        padding: 26px 0 20px;
       }
 
       .footer-grid > div:first-child {
         display: flex;
         flex-direction: column;
         align-items: center;
+        text-align: center;
       }
 
-      .footer-grid > div:nth-child(3) > div,
+      .footer-grid > div:first-child p {
+        text-align: center;
+      }
+
+      .footer-grid > div:nth-child(2),
+      .footer-grid > div:nth-child(3) {
+        text-align: center;
+      }
+
+      .footer-grid > div:nth-child(2) h4,
+      .footer-grid > div:nth-child(3) h4 {
+        text-align: center;
+      }
+
+      .footer-grid > div:nth-child(3) > div {
+        justify-content: center !important;
+      }
+
       .footer-bottom {
         justify-content: center;
+        text-align: center;
+        font-size: 11.5px;
       }
     }
 
+
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .feature-card {
+        padding: 14px 12px;
+        border-radius: 14px;
+        text-align: center;
+      }
+
+      .feature-card h3 {
+        font-size: 16px;
+      }
+
+      .feature-card p {
+        font-size: 11.5px;
+      }
+
+      .faq-list {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .faq-item {
+        padding: 13px 14px;
+        text-align: left;
+      }
+
+      .faq-item summary {
+        font-size: 15.5px;
+      }
+
+      .faq-item p {
+        font-size: 12.5px;
+      }
+
     @media (max-width: 360px) {
+      .brand-sub {
+        display: none;
+      }
+
       .menu-grid {
         grid-template-columns: 1fr;
       }
@@ -1865,6 +2293,43 @@
   </style>
 </head>
 <body>
+
+  <!-- Бегущая строка -->
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <span>🥞 БЛИННИК — САНКТ-ПЕТЕРБУРГ • НЕВСКИЙ РАЙОН</span>
+      <span>🛵 БЕСПЛАТНАЯ ДОСТАВКА ПО НЕВСКОМУ РАЙОНУ ЧЕРЕЗ ЯНДЕКС.ЕДУ И DELIVERY CLUB</span>
+      <span>🔥 БЛИНЫ, СЫРНИКИ, КОТЛЕТЫ ПО-КИЕВСКИ, ЗАКУСКИ И ЛИМОНАДЫ</span>
+      <span>⏰ БУДНИ: 09:00–21:00 • ВЫХОДНЫЕ: 10:00–22:00</span>
+      <span>📍 УЛ. КОЛЛОНТАЙ, 10А И УЛ. ДЫБЕНКО, 14К1</span>
+      <span>🥞 БЛИННИК — САНКТ-ПЕТЕРБУРГ • НЕВСКИЙ РАЙОН</span>
+      <span>🛵 БЕСПЛАТНАЯ ДОСТАВКА ПО НЕВСКОМУ РАЙОНУ ЧЕРЕЗ ЯНДЕКС.ЕДУ И DELIVERY CLUB</span>
+      <span>🔥 БЛИНЫ, СЫРНИКИ, КОТЛЕТЫ ПО-КИЕВСКИ, ЗАКУСКИ И ЛИМОНАДЫ</span>
+      <span>⏰ БУДНИ: 09:00–21:00 • ВЫХОДНЫЕ: 10:00–22:00</span>
+      <span>📍 УЛ. КОЛЛОНТАЙ, 10А И УЛ. ДЫБЕНКО, 14К1</span>
+    </div>
+  </div>
+
+  <!-- Верхняя светлая панель -->
+  <div class="top-locations-bar">
+    <div class="container locations-bar-inner">
+      <div class="locations-label">
+        <span>📍 НАШИ БЛИННЫЕ В НЕВСКОМ РАЙОНЕ</span>
+      </div>
+      <div class="locations-pills">
+        <a href="https://yandex.com/maps/org/blinnik/130948934106?si=1prc393rbgzhn4jfdv4pehr8zr" target="_blank" rel="noopener" class="location-online-pill" title="Открыть Блинник на ул. Коллонтай, 10А в Яндекс.Картах">
+          <span class="online-dot" title="Открыто / Онлайн"></span>
+          <span><strong>ул. Коллонтай, 10А</strong></span>
+          <span class="location-hours-badge">Пн–Пт 9–21 • Сб–Вс 10–22</span>
+        </a>
+        <a href="https://yandex.com/maps/org/blinnik/159151329083?si=1prc393rbgzhn4jfdv4pehr8zr" target="_blank" rel="noopener" class="location-online-pill" title="Открыть Блинник на ул. Дыбенко, 14к1 в Яндекс.Картах">
+          <span class="online-dot" title="Открыто / Онлайн"></span>
+          <span><strong>ул. Дыбенко, 14к1</strong></span>
+          <span class="location-hours-badge">Пн–Пт 9–21 • Сб–Вс 10–22</span>
+        </a>
+      </div>
+    </div>
+  </div>
 
   <!-- Жёлтая шапка -->
   <header>
@@ -1967,9 +2432,11 @@
       <div class="menu-controls">
         <div class="filter-tabs" id="filterTabs">
           <button class="filter-btn active" data-filter="all">🍽️ Всё меню</button>
-          <button class="filter-btn" data-filter="savoury">🥩 Сытные блины</button>
-          <button class="filter-btn" data-filter="veg">🥬 Овощные блины</button>
+          <button class="filter-btn" data-filter="meat">🥩 Мясные блины</button>
+          <button class="filter-btn" data-filter="fish">🐟 С рыбой</button>
+          <button class="filter-btn" data-filter="cheese">🧀 Сырные и овощные</button>
           <button class="filter-btn" data-filter="sweet">🍓 Сладкие блины</button>
+          <button class="filter-btn" data-filter="spicy">🌶️ Острые блины</button>
           <button class="filter-btn" data-filter="syrniki">🥞 Сырники</button>
           <button class="filter-btn" data-filter="snacks">🍗 Котлеты и закуски</button>
           <button class="filter-btn" data-filter="drinks">🥤 Напитки</button>
@@ -2107,7 +2574,8 @@
           <h3>📍 ул. Коллонтай, 10А</h3>
           <p style="color: var(--gray); font-size: 14px;">Уютная блинная рядом с метро Проспект Большевиков.</p>
           <ul class="location-info-list">
-            <li><strong>⏰ Ежедневно (Пн–Вс):</strong> 09:30 – 21:00</li>
+            <li><strong>⏰ Будни (Пн–Пт):</strong> 09:00 – 21:00</li>
+            <li><strong>⏰ Выходные (Сб–Вс):</strong> 10:00 – 22:00</li>
             <li><strong>🛵 Доставка:</strong> бесплатно по Невскому району</li>
           </ul>
           <a href="https://yandex.com/maps/org/blinnik/130948934106?si=1prc393rbgzhn4jfdv4pehr8zr" target="_blank" rel="noopener" class="btn btn-yellow btn-sm btn-ymaps">
@@ -2285,14 +2753,13 @@
 
         <div>
           <h4 style="font-family: 'Oswald', sans-serif; font-size: 18px; margin-bottom: 10px;">📍 Адреса и время работы</h4>
-          <p style="font-size: 14px; margin-bottom: 3px;">
-            <a href="https://yandex.com/maps/org/blinnik/130948934106?si=1prc393rbgzhn4jfdv4pehr8zr" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;"><strong>ул. Коллонтай, 10А</strong></a>
+          <p style="font-size: 14px; margin-bottom: 6px;">
+            <a href="https://yandex.com/maps/org/blinnik/130948934106?si=1prc393rbgzhn4jfdv4pehr8zr" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;">ул. Коллонтай, 10А</a>
           </p>
-          <p style="font-size: 13px; color: var(--gray); margin-bottom: 10px;">⏰ Ежедневно: 09:30 – 21:00</p>
-          <p style="font-size: 14px; margin-bottom: 3px;">
-            <a href="https://yandex.com/maps/org/blinnik/159151329083?si=1prc393rbgzhn4jfdv4pehr8zr" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;"><strong>ул. Дыбенко, 14к1</strong></a>
+          <p style="font-size: 14px; margin-bottom: 10px;">
+            <a href="https://yandex.com/maps/org/blinnik/159151329083?si=1prc393rbgzhn4jfdv4pehr8zr" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;">ул. Дыбенко, 14к1</a>
           </p>
-          <p style="font-size: 13px; color: var(--gray);">⏰ Пн–Пт: 09:00 – 21:00 • Сб–Вс: 10:00 – 22:00</p>
+          <p style="font-size: 13px; color: var(--gray);">⏰ Будни: 09:00 – 21:00 • Выходные: 10:00 – 22:00</p>
         </div>
 
         <div>
@@ -2341,7 +2808,6 @@
     const DELIVERY_CLUB_URL = "https://market-delivery.yandex.ru/restaurant/blinnik_kv5js?utm_campaign=dc_app_android&utm_medium=referral&utm_source=rst_shared_link";
 
     const menuItems = [
-      // 1. Сытные блины
       {
         id: 1,
         image: "img/бекон.png",
@@ -2350,174 +2816,36 @@
         fullDesc: "Идеальный утренний баланс: пышный омлет, хрустящий бекон с дымком и пикантный пармезан в тонком золотистом блине.",
         price: 350,
         weight: "220г",
-        category: "savoury",
-        catLabel: "🥩 Сытный блин",
+        category: "meat",
+        catLabel: "🥩 Мясной блин",
         badges: []
       },
       {
         id: 2,
-        image: "img/4 сыра.png",
-        name: "4 сыра",
-        desc: "Тянущаяся моцарелла, ореховый маасдам, горгонзола и пармезан",
-        fullDesc: "Настоящий сырный праздник: горячая тягучая моцарелла, сладковатый маасдам, дерзкая горгонзола и солоноватый пармезан.",
-        price: 285,
-        weight: "190г",
-        category: "savoury",
-        catLabel: "🧀 Сытный блин",
-        badges: []
-      },
-      {
-        id: 3,
-        image: "img/мясной.png",
-        name: "Мясной",
-        desc: "Сочная рубленая говядина с карамелизованным золотистым луком",
-        fullDesc: "Сытный мясной блин с сочной говядиной, душистыми специями и сладковатым жареным лучком.",
-        price: 335,
-        weight: "210г",
-        category: "savoury",
-        catLabel: "🥩 Сытный блин",
-        badges: []
-      },
-      {
-        id: 4,
-        image: "img/буритто.png",
-        name: "Буррито",
-        desc: "Пряный говяжий фарш в насыщенном соусе, сочные овощи и тянущаяся моцарелла",
-        fullDesc: "Яркий острый блин в стиле буррито: насыщенный мясной соус, свежие овощные нотки и расплавленная моцарелла.",
-        price: 350,
-        weight: "270г",
-        category: "savoury",
-        catLabel: "🌶️ Сытный • Острый",
-        spicy: true,
-        badges: ["ОРИГ.", "🌶️ ОСТР."]
-      },
-      {
-        id: 5,
-        image: "img/ветчина.png",
-        name: "С ветчиной и сыром",
-        desc: "Нежная ветчина и дуэт расплавленных сыров маасдам и моцарелла",
-        fullDesc: "Беспроигрышная классика: сочная ветчина и тягучий сыр внутри горячего блина.",
-        price: 320,
-        weight: "220г",
-        category: "savoury",
-        catLabel: "🥩 Сытный блин",
-        badges: []
-      },
-      {
-        id: 6,
-        image: "img/окорок.png",
-        name: "С окороком",
-        desc: "Ароматный тамбовский окорок, хрустящий салат, маринованный огурчик и перечный соус",
-        fullDesc: "Выразительный вкус копчёно-пряного окорока, свежесть салата, кислинка огурчика и пикантный перечный соус.",
-        price: 350,
-        weight: "270г",
-        category: "savoury",
-        catLabel: "🥩 Сытный блин",
-        badges: []
-      },
-      {
-        id: 7,
-        image: "img/охота.png",
-        name: "Охотничий",
-        desc: "Охотничьи колбаски, фасоль, кукуруза, копчёный сыр, огурчик и томатный соус",
-        fullDesc: "Мощный сытный блин на 340 г с копчёными нотками, пикантными колбасками, фасолью, кукурузой и огурчиком.",
-        price: 360,
-        weight: "340г",
-        category: "savoury",
-        catLabel: "🥩 Сытный блин",
-        badges: []
-      },
-      {
-        id: 8,
-        image: "img/корея.png",
-        name: "Хрустящий цыплёнок",
-        desc: "Аппетитная курица, хрустящий айсберг, пряная морковь по-корейски, огурчик и соус",
-        fullDesc: "Яркий хруст и остринка: сочная курица, свежий айсберг, пикантная корейская морковь и фирменный соус.",
-        price: 250,
-        weight: "240г",
-        category: "savoury",
-        catLabel: "🌶️ Сытный • Острый",
-        spicy: true,
-        badges: ["ОРИГ.", "🌶️ ОСТР."]
-      },
-      {
-        id: 9,
-        image: "img/кура грибы.png",
-        name: "Курица-трюфельный соус",
-        desc: "Нежное куриное филе в сливочно-грибном соусе с тонким ароматом трюфеля",
-        fullDesc: "Бархатистый грибной соус с трюфельной нотой обволакивает сочное куриное филе внутри горячего блина.",
-        price: 340,
-        weight: "250г",
-        category: "savoury",
-        catLabel: "🍗 Сытный блин",
-        badges: []
-      },
-      {
-        id: 10,
-        image: "img/огурцы копченый сыр.png",
-        name: "Фирменный",
-        desc: "Сочная курица, нежное пюре, копчёный сыр, маринованные огурчики и лук",
-        fullDesc: "Наш фирменный хит: сытное пюре, нежная курица, дымный копчёный сыр и бодрящая кислинка огурчиков.",
-        price: 315,
-        weight: "250г",
-        category: "savoury",
-        catLabel: "⭐ Сытный • Хит",
-        badges: []
-      },
-      {
-        id: 11,
-        image: "img/рыба сыр.png",
-        name: "С форелью и сыром",
-        desc: "Нежная форель слабой соли и шелковистый сливочный сыр",
-        fullDesc: "Деликатное сочетание малосольной красной рыбы и мягкого сливочного сыра в тонком блине.",
-        price: 450,
-        weight: "230г",
-        category: "savoury",
-        catLabel: "🐟 Сытный блин",
-        badges: []
-      },
-      {
-        id: 12,
-        image: "img/угорь.png",
-        name: "Угорь филадельфия",
-        desc: "Нежный угорь, густой соус унаги и сливочный крем-чиз",
-        fullDesc: "Глубокий карамельно-пряный вкус унаги, нежный угорь и прохладный сливочный крем-чиз внутри тёплого блина.",
-        price: 480,
-        weight: "200г",
-        category: "savoury",
-        catLabel: "🐟 Сытный блин",
-        badges: []
-      },
-
-      // 2. Овощные блины
-      {
-        id: 13,
         image: "img/вешенки.png",
         name: "Вешенки с картофельным пюре",
         desc: "Ароматные вешенки и нежное картофельное пюре с обжаренным луком",
         fullDesc: "По-домашнему уютное сочетание: бархатистое картофельное пюре, сладковатый жареный лук и румяные вешенки.",
         price: 350,
         weight: "220г",
-        category: "veg",
-        catLabel: "🥬 Овощной блин",
+        category: "cheese",
+        catLabel: "🥔 Сытный блин",
         badges: []
       },
       {
-        id: 14,
-        image: "img/капуста.png",
-        name: "С капустой",
-        desc: "Нежно томлёная капуста с морковью и домашними специями",
-        fullDesc: "Мягкая, сочная капуста, бережно протушенная до аппетитной сладости в тонком румяном блине.",
-        price: 180,
-        weight: "230г",
-        category: "veg",
-        catLabel: "🥬 Овощной блин",
+        id: 3,
+        image: "img/4 сыра.png",
+        name: "4 сыра",
+        desc: "Тянущаяся моцарелла, ореховый маасдам, горгонзола и пармезан",
+        fullDesc: "Настоящий сырный праздник: горячая тягучая моцарелла, сладковатый маасдам, дерзкая горгонзола и солоноватый пармезан.",
+        price: 285,
+        weight: "190г",
+        category: "cheese",
+        catLabel: "🧀 Сырный блин",
         badges: []
       },
-
-      // 3. Сладкие блины
       {
-        id: 15,
+        id: 4,
         image: "img/творог.png",
         name: "Со взбитым творогом",
         desc: "Воздушный взбитый творог с прохладной сметаной",
@@ -2529,7 +2857,44 @@
         badges: []
       },
       {
-        id: 16,
+        id: 5,
+        image: "img/мясной.png",
+        name: "Мясной",
+        desc: "Сочная рубленая говядина с карамелизованным золотистым луком",
+        fullDesc: "Сытный мясной блин с сочной говядиной, душистыми специями и сладковатым жареным лучком.",
+        price: 335,
+        weight: "210г",
+        category: "meat",
+        catLabel: "🥩 Мясной блин",
+        badges: []
+      },
+      {
+        id: 6,
+        image: "img/буритто.png",
+        name: "Буррито",
+        desc: "Пряный говяжий фарш в насыщенном соусе, сочные овощи и тянущаяся моцарелла",
+        fullDesc: "Яркий острый блин в стиле буррито: насыщенный мясной соус, свежие овощные нотки и расплавленная моцарелла.",
+        price: 350,
+        weight: "270г",
+        category: "meat",
+        catLabel: "🌶️ Мясной • Острый",
+        spicy: true,
+        badges: ["ОРИГ.", "🌶️ ОСТР."]
+      },
+      {
+        id: 7,
+        image: "img/капуста.png",
+        name: "С капустой",
+        desc: "Нежно томлёная капуста с морковью и домашними специями",
+        fullDesc: "Мягкая, сочная капуста, бережно протушенная до аппетитной сладости в тонком румяном блине.",
+        price: 180,
+        weight: "230г",
+        category: "cheese",
+        catLabel: "🥬 Классический блин",
+        badges: []
+      },
+      {
+        id: 8,
         image: "img/рикотта.png",
         name: "С рикоттой и джемом",
         desc: "Бархатистая рикотта с ягодным или фруктовым джемом на выбор",
@@ -2543,7 +2908,7 @@
         badges: []
       },
       {
-        id: 17,
+        id: 9,
         image: "img/камамбер.png",
         name: "С камамбером и инжиром",
         desc: "Сливочный камамбер с тягучей сердцевиной и пряный инжирный конфитюр",
@@ -2551,11 +2916,11 @@
         price: 340,
         weight: "220г",
         category: "sweet",
-        catLabel: "🍓 Сладкий блин",
+        catLabel: "✨ Гурмэ блин",
         badges: []
       },
       {
-        id: 18,
+        id: 10,
         image: "img/с маслом.png",
         name: "С маслом",
         desc: "Горячий блин с тающим сливочным маслом — база под любой топпинг",
@@ -2563,11 +2928,11 @@
         price: 120,
         weight: "130г",
         category: "sweet",
-        catLabel: "🍓 Сладкий блин",
+        catLabel: "🥞 Классический блин",
         badges: []
       },
       {
-        id: 19,
+        id: 11,
         image: "img/груша.png",
         name: "Груша блю чиз с арахисом",
         desc: "Нежная груша в пряном сиропе, крем-чиз, горгонзола и хрустящий арахис",
@@ -2575,11 +2940,11 @@
         price: 290,
         weight: "200г",
         category: "sweet",
-        catLabel: "🍓 Сладкий блин",
+        catLabel: "✨ Гурмэ блин",
         badges: []
       },
       {
-        id: 20,
+        id: 12,
         image: "img/пекан.png",
         name: "Кленовый пекан",
         desc: "Хрустящий орех пекан, душистый кленовый сироп и сливочное масло",
@@ -2587,11 +2952,11 @@
         price: 370,
         weight: "170г",
         category: "sweet",
-        catLabel: "🍓 Сладкий блин",
+        catLabel: "🍁 Десертный блин",
         badges: []
       },
       {
-        id: 21,
+        id: 13,
         image: "img/пастила.png",
         name: "С пастилой, мёдом и корицей",
         desc: "Воздушная белёвская пастила, цветочный мёд, сливочное масло и тёплая корица",
@@ -2599,11 +2964,11 @@
         price: 230,
         weight: "210г",
         category: "sweet",
-        catLabel: "🍓 Сладкий блин",
+        catLabel: "🍯 Десертный блин",
         badges: []
       },
       {
-        id: 22,
+        id: 14,
         image: "img/шоколад.png",
         name: "С шоколадом",
         desc: "Щедрый слой растопленного шоколада в горячем румяном блине",
@@ -2611,11 +2976,11 @@
         price: 270,
         weight: "160г",
         category: "sweet",
-        catLabel: "🍓 Сладкий блин",
+        catLabel: "🍫 Сладкий блин",
         badges: []
       },
       {
-        id: 23,
+        id: 15,
         image: "img/орех.png",
         name: "Солёная карамель с арахисом",
         desc: "Тягучая солёная карамель и хрустящий жареный арахис",
@@ -2623,11 +2988,11 @@
         price: 180,
         weight: "170г",
         category: "sweet",
-        catLabel: "🍓 Сладкий блин",
+        catLabel: "🥜 Сладкий блин",
         badges: []
       },
       {
-        id: 24,
+        id: 16,
         image: "img/халва.png",
         name: "С халвой",
         desc: "Рассыпчатая подсолнечная халва с насыщенным орехово-семечковым вкусом",
@@ -2635,11 +3000,108 @@
         price: 170,
         weight: "170г",
         category: "sweet",
-        catLabel: "🍓 Сладкий блин",
+        catLabel: "🌻 Сладкий блин",
+        badges: []
+      },
+      {
+        id: 17,
+        image: "img/ветчина.png",
+        name: "С ветчиной и сыром",
+        desc: "Нежная ветчина и дуэт расплавленных сыров маасдам и моцарелла",
+        fullDesc: "Беспроигрышная классика: сочная ветчина и тягучий сыр внутри горячего блина.",
+        price: 320,
+        weight: "220г",
+        category: "meat",
+        catLabel: "🥩 Мясной блин",
+        badges: []
+      },
+      {
+        id: 18,
+        image: "img/окорок.png",
+        name: "С окороком",
+        desc: "Ароматный тамбовский окорок, хрустящий салат, маринованный огурчик и перечный соус",
+        fullDesc: "Выразительный вкус копчёно-пряного окорока, свежесть салата, кислинка огурчика и пикантный перечный соус.",
+        price: 350,
+        weight: "270г",
+        category: "meat",
+        catLabel: "🥩 Мясной блин",
+        badges: []
+      },
+      {
+        id: 19,
+        image: "img/охота.png",
+        name: "Охотничий",
+        desc: "Охотничьи колбаски, фасоль, кукуруза, копчёный сыр, огурчик и томатный соус",
+        fullDesc: "Мощный сытный блин на 340 г с копчёными нотками, пикантными колбасками, фасолью, кукурузой и огурчиком.",
+        price: 360,
+        weight: "340г",
+        category: "meat",
+        catLabel: "🥩 Мясной блин",
+        badges: []
+      },
+      {
+        id: 20,
+        image: "img/корея.png",
+        name: "Хрустящий цыплёнок",
+        desc: "Аппетитная курица, хрустящий айсберг, пряная морковь по-корейски, огурчик и соус",
+        fullDesc: "Яркий хруст и остринка: сочная курица, свежий айсберг, пикантная корейская морковь и фирменный соус.",
+        price: 250,
+        weight: "240г",
+        category: "meat",
+        catLabel: "🌶️ С птицей • Острый",
+        spicy: true,
+        badges: ["ОРИГ.", "🌶️ ОСТР."]
+      },
+      {
+        id: 21,
+        image: "img/кура грибы.png",
+        name: "Курица-трюфельный соус",
+        desc: "Нежное куриное филе в сливочно-грибном соусе с тонким ароматом трюфеля",
+        fullDesc: "Бархатистый грибной соус с трюфельной нотой обволакивает сочное куриное филе внутри горячего блина.",
+        price: 340,
+        weight: "250г",
+        category: "meat",
+        catLabel: "🍗 С птицей",
+        badges: []
+      },
+      {
+        id: 22,
+        image: "img/огурцы копченый сыр.png",
+        name: "Фирменный",
+        desc: "Сочная курица, нежное пюре, копчёный сыр, маринованные огурчики и лук",
+        fullDesc: "Наш фирменный хит: сытное пюре, нежная курица, дымный копчёный сыр и бодрящая кислинка огурчиков.",
+        price: 315,
+        weight: "250г",
+        category: "meat",
+        catLabel: "⭐ Хит меню",
+        badges: []
+      },
+      {
+        id: 23,
+        image: "img/рыба сыр.png",
+        name: "С форелью и сыром",
+        desc: "Нежная форель слабой соли и шелковистый сливочный сыр",
+        fullDesc: "Деликатное сочетание малосольной красной рыбы и мягкого сливочного сыра в тонком блине.",
+        price: 450,
+        weight: "230г",
+        category: "fish",
+        catLabel: "🐟 Рыбный блин",
+        badges: []
+      },
+      {
+        id: 24,
+        image: "img/угорь.png",
+        name: "Угорь филадельфия",
+        desc: "Нежный угорь, густой соус унаги и сливочный крем-чиз",
+        fullDesc: "Глубокий карамельно-пряный вкус унаги, нежный угорь и прохладный сливочный крем-чиз внутри тёплого блина.",
+        price: 480,
+        weight: "200г",
+        category: "fish",
+        catLabel: "🐟 Рыбный блин",
         badges: []
       },
 
-      // 4. Сырники
+      // Сырники
       {
         id: 25,
         image: "img/сырники2.jpg",
@@ -2665,7 +3127,7 @@
         badges: []
       },
 
-      // 5. Котлеты по-киевски и закуски
+      // Котлеты по-киевски и закуски
       {
         id: 27,
         image: "img/киевская.jpg",
@@ -2715,14 +3177,14 @@
         badges: []
       },
 
-      // 6. Напитки (розничные цены: лимонады 160 ₽, морс 0.5л 215 ₽, морс 0.25л 140 ₽, горячие 0.3л и морс 0.3л в стакане)
+      // Напитки
       {
         id: 31,
         image: "img/грин.jpg",
         name: "Green Aiwa сильногазированный",
         desc: "Освежающий сильногазированный напиток Green Aiwa",
         fullDesc: "Сильногазированный напиток Green Aiwa Premium в стеклянной бутылке 500 ml.",
-        price: 160,
+        price: 210,
         weight: "500 ml",
         category: "drinks",
         catLabel: "🥤 Напитки",
@@ -2734,7 +3196,7 @@
         name: "Blue Agava сильногазированный",
         desc: "Сильногазированный напиток Blue Agava",
         fullDesc: "Сильногазированный напиток Blue Agava Premium в стеклянной бутылке 500 ml.",
-        price: 160,
+        price: 210,
         weight: "500 ml",
         category: "drinks",
         catLabel: "🥤 Напитки",
@@ -2746,7 +3208,7 @@
         name: "Limoncello сильногазированный",
         desc: "Цитрусовый сильногазированный напиток Limoncello",
         fullDesc: "Сильногазированный напиток Limoncello Premium в стеклянной бутылке 500 ml.",
-        price: 160,
+        price: 210,
         weight: "500 ml",
         category: "drinks",
         catLabel: "🍋 Напитки",
@@ -2758,7 +3220,7 @@
         name: "Rose Guava сильногазированный",
         desc: "Сильногазированный напиток Rose Guava",
         fullDesc: "Сильногазированный напиток Rose Guava Premium в стеклянной бутылке 500 ml.",
-        price: 160,
+        price: 210,
         weight: "500 ml",
         category: "drinks",
         catLabel: "🥤 Напитки",
@@ -2770,7 +3232,7 @@
         name: "Formen Black & Sweet Premium",
         desc: "Лимонад Formen Black & Sweet Premium сильногазированный",
         fullDesc: "Тёмный пряно-сладкий лимонад Story Limon Black & Sweet Premium, 500 ml.",
-        price: 160,
+        price: 210,
         weight: "500 ml",
         category: "drinks",
         catLabel: "🥤 Напитки",
@@ -2782,7 +3244,7 @@
         name: "Лимонад Дюшес газированный",
         desc: "Классический грушевый лимонад Дюшес",
         fullDesc: "Янтарный грушевый лимонад Story Limon Дюшес в стеклянной бутылке 500 ml.",
-        price: 160,
+        price: 210,
         weight: "500 ml",
         category: "drinks",
         catLabel: "🍐 Напитки",
@@ -2794,7 +3256,7 @@
         name: "Лимонад Классический",
         desc: "Сильногазированный лимонад Классический",
         fullDesc: "Светлый цитрусовый лимонад Story Limon Классический, 500 ml.",
-        price: 160,
+        price: 210,
         weight: "500 ml",
         category: "drinks",
         catLabel: "🍋 Напитки",
@@ -2806,7 +3268,7 @@
         name: "Лимонад Мум Баи",
         desc: "Сильногазированный лимонад Мум Баи",
         fullDesc: "Светло-зелёный освежающий лимонад Story Limon Мум Баи, 500 ml.",
-        price: 160,
+        price: 210,
         weight: "500 ml",
         category: "drinks",
         catLabel: "🥤 Напитки",
@@ -2818,7 +3280,7 @@
         name: "Лимонад ТуСэ",
         desc: "Сильногазированный лимонад ТуСэ",
         fullDesc: "Яркий оранжевый лимонад Story Limon ТуСэ, 500 ml.",
-        price: 160,
+        price: 210,
         weight: "500 ml",
         category: "drinks",
         catLabel: "🍊 Напитки",
@@ -2830,7 +3292,7 @@
         name: "Лимонад Шау Дан",
         desc: "Сильногазированный лимонад Шау Дан",
         fullDesc: "Солнечно-жёлтый лимонад Story Limon Шау Дан, 500 ml.",
-        price: 160,
+        price: 210,
         weight: "500 ml",
         category: "drinks",
         catLabel: "🥤 Напитки",
@@ -2842,7 +3304,7 @@
         name: "Морс брусничный 0,25",
         desc: "Ягодный брусничный морс 250 ml",
         fullDesc: "Пастеризованный брусничный морс прямого отжима в стеклянной бутылочке 250 ml с золотистой крышкой.",
-        price: 140,
+        price: 170,
         weight: "250 ml",
         category: "drinks",
         catLabel: "🍒 Морсы",
@@ -2853,8 +3315,8 @@
         image: "img/брусника500.jpg",
         name: "Морс брусничный 0,5",
         desc: "Ягодный брусничный морс 500 ml",
-        fullDesc: "Пастеризованный брусничный морс прямого отжима в стеклянной бутылочке 500 ml.",
-        price: 215,
+        fullDesc: "Пастеризованный брусничный морс прямого отжима в стеклянной бутылке 500 ml.",
+        price: 260,
         weight: "500 ml",
         category: "drinks",
         catLabel: "🍒 Морсы",
@@ -2865,47 +3327,11 @@
         image: "img/клюква500.jpg",
         name: "Морс клюквенный 0,5",
         desc: "Ягодный клюквенный морс 500 ml",
-        fullDesc: "Пастеризованный клюквенный морс прямого отжима в стеклянной бутылочке 500 ml.",
-        price: 215,
+        fullDesc: "Пастеризованный клюквенный морс прямого отжима в стеклянной бутылке 500 ml.",
+        price: 260,
         weight: "500 ml",
         category: "drinks",
         catLabel: "🫐 Морсы",
-        badges: []
-      },
-      {
-        id: 44,
-        image: "img/пунш300.jpg",
-        name: "Пунш 0,3 л горячий в стакане",
-        desc: "Ароматный горячий пунш в стакане 0,3 л",
-        fullDesc: "Согревающий горячий пунш со специями и фруктовыми нотами, подаётся в стакане 0,3 л.",
-        price: 160,
-        weight: "0,3 л",
-        category: "drinks",
-        catLabel: "🔥 Горячие напитки",
-        badges: []
-      },
-      {
-        id: 45,
-        image: "img/глинтвейн300.jpg",
-        name: "Глинтвейн 0,3 л горячий в стакане",
-        desc: "Пряный горячий глинтвейн в стакане 0,3 л",
-        fullDesc: "Ароматный горячий глинтвейн с корицей, гвоздикой и цитрусами, подаётся в стакане 0,3 л.",
-        price: 190,
-        weight: "0,3 л",
-        category: "drinks",
-        catLabel: "🔥 Горячие напитки",
-        badges: []
-      },
-      {
-        id: 46,
-        image: "img/морс300.jpg",
-        name: "Морс брусника/клюква 0,3 л в стакане",
-        desc: "Ягодный морс из брусники или клюквы в стакане 0,3 л",
-        fullDesc: "Освежающий или тёплый ягодный морс из брусники или клюквы в стакане 0,3 л.",
-        price: 130,
-        weight: "0,3 л",
-        category: "drinks",
-        catLabel: "🍒 Морсы",
         badges: []
       }
     ];
@@ -3101,22 +3527,22 @@
 
     const moodRecommendations = {
       hungry: {
-        id: 7,
+        id: 19,
         badge: "🥩 Максимально сытно",
         reason: "Большой блин 340 г с охотничьими колбасками, фасолью, кукурузой, копчёным сыром и огурчиком — когда хочется плотно перекусить."
       },
       gourmet: {
-        id: 12,
+        id: 24,
         badge: "✨ Необычный вкус",
         reason: "Нежный угорь, сладковатый соус унаги и сливочный крем-чиз внутри горячего блина — яркое сочетание для тех, кто любит пробовать новое."
       },
       spicy: {
-        id: 4,
+        id: 6,
         badge: "🌶️ Остро и ярко",
         reason: "Насыщенный блин Буррито с говяжьим фаршем, овощами и тянущейся моцареллой с выразительной остринкой."
       },
       sweet: {
-        id: 20,
+        id: 12,
         badge: "🍰 К чаю или кофе",
         reason: "Ароматный кленовый сироп, хрустящий орех пекан и сливочное масло — тёплый десерт, который отлично сочетается с горячим напитком."
       }
